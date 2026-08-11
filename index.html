@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inkwell — paste a quiz, take it, get graded</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #E8E4D9;
+    --paper-deep: #DEDACC;
+    --card: #F7F4EC;
+    --line: #CFC9B7;
+    --ink: #2A2622;
+    --ink-soft: #5C564C;
+    --ink-blue: #1F3A5C;
+    --ink-blue-dim: #345071;
+    --pen-red: #A23B2E;
+    --pen-red-tint: #F1DFD9;
+    --gold: #8E6E2E;
+    --gold-tint: #EFE4C4;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --shadow-card: 0 1px 2px rgba(42,38,34,0.06), 0 6px 16px rgba(42,38,34,0.07);
+  }
+
+  *{ box-sizing:border-box; }
+
+  html,body{
+    margin:0; padding:0; min-height:100%;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+  }
+
+  body{
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(42,38,34,0.05) 1px, transparent 0);
+    background-size: 3px 3px;
+    background-attachment: fixed;
+  }
+
+  .noise-layer{
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    opacity:0.5; mix-blend-mode:multiply;
+  }
+
+  #app{ position:relative; z-index:1; max-width:760px; margin:0 auto; padding:0 24px 96px; }
+
+  a{ color:inherit; }
+
+  /* ---------- Header ---------- */
+  .site-header{
+    display:flex; align-items:baseline; justify-content:space-between;
+    padding:40px 0 28px;
+    border-bottom:1px solid var(--line);
+    margin-bottom:44px;
+  }
+  .logotype{
+    font-family:'Fraunces', serif;
+    font-weight:700; font-size:22px; letter-spacing:0.01em;
+    display:flex; align-items:baseline; gap:8px;
+  }
+  .logotype .dot{ color:var(--pen-red); font-size:22px; line-height:0; }
+  .header-meta{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px; color:var(--ink-soft); letter-spacing:0.03em;
+    text-transform:uppercase;
+  }
+
+  /* ---------- Views ---------- */
+  .view{ display:none; }
+  .view.active{ display:block; animation: rise 420ms ease both; }
+  @keyframes rise{
+    from{ opacity:0; transform:translateY(10px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .view.active{ animation:none; }
+  }
+
+  /* ---------- Paste view ---------- */
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--pen-red); margin:0 0 14px;
+  }
+  h1.display{
+    font-family:'Fraunces', serif;
+    font-weight:600; font-size:clamp(30px, 4.4vw, 42px);
+    line-height:1.15; letter-spacing:-0.01em;
+    margin:0 0 16px;
+  }
+  h1.display em{
+    font-style:italic; color:var(--ink-blue);
+  }
+  .lede{
+    color:var(--ink-soft); font-size:16px; line-height:1.6;
+    max-width:52ch; margin:0 0 36px;
+  }
+
+  .paste-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius-md);
+    box-shadow:var(--shadow-card);
+    padding:22px;
+  }
+  .paste-card-head{
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom:12px;
+  }
+  .field-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px; color:var(--ink-soft); letter-spacing:0.03em;
+  }
+  .try-example{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px; background:none; border:none; cursor:pointer;
+    color:var(--ink-blue); text-decoration:underline;
+    text-underline-offset:3px; padding:2px;
+  }
+  .try-example:hover{ color:var(--pen-red); }
+
+  textarea#json-input{
+    width:100%; min-height:260px; resize:vertical;
+    background:
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0px, transparent 27px, var(--line) 28px
+      );
+    background-color:#FDFCF8;
+    border:1px solid var(--line);
+    border-radius:var(--radius-sm);
+    padding:12px 14px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px; line-height:28px;
+    color:var(--ink);
+    outline:none;
+  }
+  textarea#json-input:focus-visible{
+    border-color:var(--ink-blue);
+    box-shadow:0 0 0 3px rgba(31,58,92,0.15);
+  }
+  textarea#json-input::placeholder{ color:#9C9585; }
+
+  .error-box{
+    display:none;
+    margin-top:12px;
+    padding:12px 14px;
+    background:var(--pen-red-tint);
+    border-left:3px solid var(--pen-red);
+    border-radius:2px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px; color:#7A2C22;
+  }
+  .error-box.show{ display:block; }
+
+  .paste-actions{
+    display:flex; align-items:center; gap:14px; margin-top:18px;
+  }
+
+  .btn{
+    font-family:'Inter', sans-serif; font-weight:600; font-size:14px;
+    border-radius:var(--radius-sm); border:1px solid transparent;
+    padding:11px 20px; cursor:pointer; letter-spacing:0.01em;
+    transition:transform 120ms ease, background 120ms ease, border-color 120ms ease;
+  }
+  .btn:active{ transform:translateY(1px); }
+  .btn-primary{
+    background:var(--ink-blue); color:#F5F2E9;
+  }
+  .btn-primary:hover{ background:var(--ink-blue-dim); }
+  .btn-primary:disabled{ background:#B7B0A0; cursor:not-allowed; }
+  .btn-primary:focus-visible{ box-shadow:0 0 0 3px rgba(31,58,92,0.25); outline:none; }
+  .btn-ghost{
+    background:transparent; color:var(--ink); border-color:var(--line);
+  }
+  .btn-ghost:hover{ border-color:var(--ink-blue); color:var(--ink-blue); }
+
+  .format-hint{
+    margin-top:36px; font-size:13px; color:var(--ink-soft); line-height:1.7;
+  }
+  .format-hint code{
+    font-family:'JetBrains Mono', monospace; background:var(--paper-deep);
+    padding:1px 6px; border-radius:3px; font-size:12px;
+  }
+
+  /* ---------- Quiz view ---------- */
+  .ruler{
+    display:flex; gap:5px; margin-bottom:8px;
+  }
+  .ruler .tick{
+    flex:1; height:5px; border-radius:2px; background:var(--line);
+    transition:background 200ms ease;
+  }
+  .ruler .tick.answered{ background:var(--gold); }
+  .ruler .tick.current{ background:var(--ink-blue); }
+
+  .quiz-meta{
+    display:flex; justify-content:space-between; align-items:center;
+    font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--ink-soft);
+    margin-bottom:28px; letter-spacing:0.02em;
+  }
+
+  .question-text{
+    font-family:'Fraunces', serif; font-weight:600;
+    font-size:clamp(22px, 3vw, 28px); line-height:1.35;
+    margin:0 0 28px;
+  }
+
+  .options{ display:flex; flex-direction:column; gap:10px; margin-bottom:32px; }
+  .option{
+    display:flex; align-items:center; gap:14px;
+    background:var(--card); border:1px solid var(--line);
+    border-radius:var(--radius-sm);
+    padding:14px 16px; cursor:pointer; text-align:left;
+    font-family:'Inter', sans-serif; font-size:15px; color:var(--ink);
+    width:100%;
+    transition:border-color 120ms ease, background 120ms ease;
+  }
+  .option:hover{ border-color:var(--ink-blue-dim); }
+  .option:focus-visible{ outline:none; box-shadow:0 0 0 3px rgba(31,58,92,0.2); }
+  .option .letter{
+    flex:0 0 auto; width:28px; height:28px; border-radius:50%;
+    border:1.5px solid var(--ink-soft); color:var(--ink-soft);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono', monospace; font-size:13px; font-weight:600;
+    transition:all 120ms ease;
+  }
+  .option.selected{
+    border-color:var(--ink-blue); background:#EFEBDC;
+  }
+  .option.selected .letter{
+    background:var(--ink-blue); border-color:var(--ink-blue); color:#F5F2E9;
+  }
+
+  .quiz-nav{ display:flex; justify-content:space-between; align-items:center; }
+  .quiz-nav-right{ display:flex; gap:10px; }
+
+  /* ---------- Results view ---------- */
+  .results-head{
+    display:flex; align-items:center; gap:28px; margin-bottom:40px; flex-wrap:wrap;
+  }
+  .stamp{
+    flex:0 0 auto; width:132px; height:132px; border-radius:50%;
+    border:3px double var(--gold);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    transform:rotate(-7deg);
+    font-family:'Fraunces', serif;
+    color:var(--gold);
+    filter:url(#roughPaper);
+    animation:stampdown 480ms cubic-bezier(.2,1.4,.4,1) both;
+  }
+  .stamp.fail{ border-color:var(--pen-red); color:var(--pen-red); }
+  @keyframes stampdown{
+    0%{ transform:rotate(-7deg) scale(1.5); opacity:0; }
+    70%{ opacity:1; }
+    100%{ transform:rotate(-7deg) scale(1); opacity:1; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .stamp{ animation:none; }
+  }
+  .stamp .score-frac{ font-size:26px; font-weight:700; line-height:1; }
+  .stamp .score-pct{ font-family:'JetBrains Mono', monospace; font-size:12px; margin-top:4px; letter-spacing:0.03em; }
+  .stamp .score-word{ font-family:'JetBrains Mono', monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.12em; margin-top:2px; }
+
+  .results-summary h2{
+    font-family:'Fraunces', serif; font-weight:600; font-size:24px; margin:0 0 8px;
+  }
+  .results-summary p{ margin:0; color:var(--ink-soft); font-size:14px; line-height:1.6; }
+
+  .review-list{ display:flex; flex-direction:column; gap:2px; margin-bottom:32px; }
+  .review-item{
+    padding:18px 0; border-bottom:1px solid var(--line);
+  }
+  .review-item:first-child{ border-top:1px solid var(--line); }
+  .review-item-head{ display:flex; gap:10px; align-items:flex-start; }
+  .mark{
+    flex:0 0 auto; width:20px; height:20px; margin-top:2px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono', monospace; font-size:14px; font-weight:700;
+  }
+  .mark.correct{ color:var(--gold); }
+  .mark.wrong{ color:var(--pen-red); }
+  .review-q{ font-size:15px; line-height:1.5; }
+  .review-q .qnum{ color:var(--ink-soft); font-family:'JetBrains Mono', monospace; font-size:12px; margin-right:6px; }
+  .review-answers{ margin:8px 0 0 30px; font-size:13px; line-height:1.8; }
+  .review-answers .your-answer.wrong{ color:var(--pen-red); text-decoration:line-through; text-decoration-color:rgba(162,59,46,0.5); }
+  .review-answers .your-answer.correct{ color:var(--gold); }
+  .review-answers .correct-answer{ color:var(--gold); }
+  .review-answers .rlabel{ color:var(--ink-soft); font-family:'JetBrains Mono', monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.04em; margin-right:6px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <filter id="roughPaper">
+    <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="7" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="5"/>
+  </filter>
+</svg>
+
+<div id="app">
+
+  <header class="site-header">
+    <div class="logotype">INKWELL<span class="dot">.</span></div>
+    <div class="header-meta" id="header-meta">paste &middot; answer &middot; grade</div>
+  </header>
+
+  <!-- ===================== PASTE VIEW ===================== -->
+  <section class="view active" id="view-paste">
+    <p class="eyebrow">Quiz builder</p>
+    <h1 class="display">Paste a quiz.<br>Answer it. Get <em>graded.</em></h1>
+    <p class="lede">Drop in a JSON list of questions and Inkwell turns it into a proper test, one question at a time, with a marked-up result at the end.</p>
+
+    <div class="paste-card">
+      <div class="paste-card-head">
+        <span class="field-label">QUIZ.JSON</span>
+        <button class="try-example" id="btn-example" type="button">use example</button>
+      </div>
+      <textarea id="json-input" placeholder='[
+  {
+    "question": "What is 2 + 2?",
+    "options": ["3", "4", "5", "6"],
+    "answer": 1
+  }
+]' spellcheck="false"></textarea>
+      <div class="error-box" id="error-box"></div>
+      <div class="paste-actions">
+        <button class="btn btn-primary" id="btn-load" type="button">Start quiz</button>
+        <button class="btn btn-ghost" id="btn-clear" type="button">Clear</button>
+      </div>
+    </div>
+
+    <p class="format-hint">
+      Each question needs a <code>question</code> string, an <code>options</code> array, and an <code>answer</code> — the zero-based index of the correct option. Four options is typical, but any count works.
+    </p>
+  </section>
+
+  <!-- ===================== QUIZ VIEW ===================== -->
+  <section class="view" id="view-quiz">
+    <div class="ruler" id="ruler"></div>
+    <div class="quiz-meta">
+      <span id="quiz-progress">Question 1 of 5</span>
+      <span id="quiz-answered-count">0 answered</span>
+    </div>
+    <h2 class="question-text" id="question-text"></h2>
+    <div class="options" id="options"></div>
+    <div class="quiz-nav">
+      <button class="btn btn-ghost" id="btn-prev" type="button">Back</button>
+      <div class="quiz-nav-right">
+        <button class="btn btn-primary" id="btn-next" type="button" disabled>Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== RESULTS VIEW ===================== -->
+  <section class="view" id="view-results">
+    <div class="results-head">
+      <div class="stamp" id="stamp">
+        <span class="score-frac" id="score-frac">0/0</span>
+        <span class="score-pct" id="score-pct">0%</span>
+        <span class="score-word" id="score-word">PASS</span>
+      </div>
+      <div class="results-summary">
+        <h2 id="results-title">Marked and returned</h2>
+        <p id="results-sub">Here's how each answer was scored, question by question.</p>
+      </div>
+    </div>
+
+    <div class="review-list" id="review-list"></div>
+
+    <button class="btn btn-primary" id="btn-restart" type="button">Try another quiz</button>
+  </section>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var EXAMPLE = [
+    {"question":"What is 2 + 2?","options":["3","4","5","6"],"answer":1},
+    {"question":"What is the capital of France?","options":["London","Paris","Berlin","Madrid"],"answer":1},
+    {"question":"Which planet is known as the Red Planet?","options":["Earth","Venus","Mars","Jupiter"],"answer":2}
+  ];
+
+  var els = {
+    input: document.getElementById('json-input'),
+    errorBox: document.getElementById('error-box'),
+    btnLoad: document.getElementById('btn-load'),
+    btnClear: document.getElementById('btn-clear'),
+    btnExample: document.getElementById('btn-example'),
+    views: {
+      paste: document.getElementById('view-paste'),
+      quiz: document.getElementById('view-quiz'),
+      results: document.getElementById('view-results')
+    },
+    ruler: document.getElementById('ruler'),
+    quizProgress: document.getElementById('quiz-progress'),
+    quizAnsweredCount: document.getElementById('quiz-answered-count'),
+    questionText: document.getElementById('question-text'),
+    options: document.getElementById('options'),
+    btnPrev: document.getElementById('btn-prev'),
+    btnNext: document.getElementById('btn-next'),
+    stamp: document.getElementById('stamp'),
+    scoreFrac: document.getElementById('score-frac'),
+    scorePct: document.getElementById('score-pct'),
+    scoreWord: document.getElementById('score-word'),
+    resultsTitle: document.getElementById('results-title'),
+    resultsSub: document.getElementById('results-sub'),
+    reviewList: document.getElementById('review-list'),
+    btnRestart: document.getElementById('btn-restart'),
+    headerMeta: document.getElementById('header-meta')
+  };
+
+  var LETTERS = ['A','B','C','D','E','F','G','H'];
+
+  var state = {
+    quiz: [],
+    current: 0,
+    answers: []
+  };
+
+  function showError(msg){
+    els.errorBox.textContent = msg;
+    els.errorBox.classList.add('show');
+  }
+  function clearError(){
+    els.errorBox.textContent = '';
+    els.errorBox.classList.remove('show');
+  }
+
+  function validateQuiz(raw){
+    var data;
+    try{
+      data = JSON.parse(raw);
+    }catch(e){
+      return { ok:false, error:"That's not valid JSON — check for a missing comma, quote, or bracket." };
+    }
+    if(!Array.isArray(data)){
+      return { ok:false, error:"Expected a list of questions in square brackets, e.g. [ {...}, {...} ]." };
+    }
+    if(data.length === 0){
+      return { ok:false, error:"The list is empty — add at least one question." };
+    }
+    for(var i=0;i<data.length;i++){
+      var q = data[i];
+      var n = i+1;
+      if(typeof q !== 'object' || q === null || Array.isArray(q)){
+        return { ok:false, error:"Question "+n+" should be an object with question, options, and answer." };
+      }
+      if(typeof q.question !== 'string' || q.question.trim() === ''){
+        return { ok:false, error:"Question "+n+" is missing a \"question\" string." };
+      }
+      if(!Array.isArray(q.options) || q.options.length < 2){
+        return { ok:false, error:"Question "+n+" needs an \"options\" array with at least two choices." };
+      }
+      for(var j=0;j<q.options.length;j++){
+        if(typeof q.options[j] !== 'string'){
+          return { ok:false, error:"Question "+n+", option "+(j+1)+" should be text." };
+        }
+      }
+      if(typeof q.answer !== 'number' || !Number.isInteger(q.answer)){
+        return { ok:false, error:"Question "+n+" is missing a numeric \"answer\" (the index of the correct option)." };
+      }
+      if(q.answer < 0 || q.answer >= q.options.length){
+        return { ok:false, error:"Question "+n+"'s \"answer\" is "+q.answer+", but there's no option at that index." };
+      }
+    }
+    return { ok:true, data:data };
+  }
+
+  function setView(name){
+    Object.keys(els.views).forEach(function(k){
+      els.views[k].classList.toggle('active', k === name);
+    });
+    if(name === 'paste') els.headerMeta.textContent = 'paste · answer · grade';
+    if(name === 'quiz') els.headerMeta.textContent = 'in progress';
+    if(name === 'results') els.headerMeta.textContent = 'graded';
+  }
+
+  function startQuiz(data){
+    state.quiz = data;
+    state.current = 0;
+    state.answers = new Array(data.length).fill(null);
+    buildRuler();
+    renderQuestion();
+    setView('quiz');
+  }
+
+  function buildRuler(){
+    els.ruler.innerHTML = '';
+    state.quiz.forEach(function(_, i){
+      var t = document.createElement('div');
+      t.className = 'tick';
+      t.dataset.index = i;
+      els.ruler.appendChild(t);
+    });
+    updateRuler();
+  }
+
+  function updateRuler(){
+    var ticks = els.ruler.children;
+    for(var i=0;i<ticks.length;i++){
+      ticks[i].classList.toggle('current', i === state.current);
+      ticks[i].classList.toggle('answered', state.answers[i] !== null && i !== state.current);
+    }
+    var answeredCount = state.answers.filter(function(a){ return a !== null; }).length;
+    els.quizAnsweredCount.textContent = answeredCount + ' of ' + state.quiz.length + ' answered';
+  }
+
+  function renderQuestion(){
+    var q = state.quiz[state.current];
+    els.quizProgress.textContent = 'Question ' + (state.current+1) + ' of ' + state.quiz.length;
+    els.questionText.textContent = q.question;
+    els.options.innerHTML = '';
+
+    q.options.forEach(function(optText, idx){
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'option';
+      if(state.answers[state.current] === idx) btn.classList.add('selected');
+      btn.innerHTML = '<span class="letter">'+(LETTERS[idx] || (idx+1))+'</span><span class="opt-text"></span>';
+      btn.querySelector('.opt-text').textContent = optText;
+      btn.addEventListener('click', function(){
+        state.answers[state.current] = idx;
+        renderQuestion();
+        updateRuler();
+      });
+      els.options.appendChild(btn);
+    });
+
+    els.btnPrev.disabled = state.current === 0;
+    els.btnPrev.style.visibility = state.current === 0 ? 'hidden' : 'visible';
+    var answered = state.answers[state.current] !== null;
+    els.btnNext.disabled = !answered;
+    els.btnNext.textContent = state.current === state.quiz.length - 1 ? 'Submit quiz' : 'Next';
+    updateRuler();
+  }
+
+  function goNext(){
+    if(state.current === state.quiz.length - 1){
+      submitQuiz();
+    } else {
+      state.current++;
+      renderQuestion();
+    }
+  }
+  function goPrev(){
+    if(state.current > 0){
+      state.current--;
+      renderQuestion();
+    }
+  }
+
+  function submitQuiz(){
+    var correct = 0;
+    var results = state.quiz.map(function(q, i){
+      var userIdx = state.answers[i];
+      var isCorrect = userIdx === q.answer;
+      if(isCorrect) correct++;
+      return {
+        question: q.question,
+        options: q.options,
+        userIdx: userIdx,
+        correctIdx: q.answer,
+        isCorrect: isCorrect
+      };
+    });
+    renderResults(correct, state.quiz.length, results);
+    setView('results');
+  }
+
+  function renderResults(correct, total, results){
+    var pct = Math.round((correct/total) * 100);
+    var pass = pct >= 60;
+
+    els.stamp.classList.toggle('fail', !pass);
+    els.scoreFrac.textContent = correct + '/' + total;
+    els.scorePct.textContent = pct + '%';
+    els.scoreWord.textContent = pass ? 'PASS' : 'RETRY';
+
+    // restart the stamp animation
+    els.stamp.style.animation = 'none';
+    void els.stamp.offsetWidth;
+    els.stamp.style.animation = '';
+
+    if(pct === 100){
+      els.resultsTitle.textContent = 'Full marks';
+      els.resultsSub.textContent = 'Every question, correct. Nothing to review.';
+    } else if(pass){
+      els.resultsTitle.textContent = 'Marked and returned';
+      els.resultsSub.textContent = 'A solid pass — the misses are marked below.';
+    } else {
+      els.resultsTitle.textContent = 'Marked and returned';
+      els.resultsSub.textContent = 'Below the line this time. Here is what to revisit.';
+    }
+
+    els.reviewList.innerHTML = '';
+    results.forEach(function(r, i){
+      var item = document.createElement('div');
+      item.className = 'review-item';
+
+      var yourAnswerText = r.userIdx === null ? 'No answer given' : r.options[r.userIdx];
+      var correctAnswerText = r.options[r.correctIdx];
+
+      var answersHtml = '';
+      if(r.isCorrect){
+        answersHtml = '<span class="rlabel">Answer</span><span class="your-answer correct">'+escapeHtml(yourAnswerText)+'</span>';
+      } else {
+        answersHtml =
+          '<span class="rlabel">Your answer</span><span class="your-answer wrong">'+escapeHtml(yourAnswerText)+'</span><br>' +
+          '<span class="rlabel">Correct</span><span class="correct-answer">'+escapeHtml(correctAnswerText)+'</span>';
+      }
+
+      item.innerHTML =
+        '<div class="review-item-head">' +
+          '<span class="mark '+(r.isCorrect ? 'correct' : 'wrong')+'">'+(r.isCorrect ? '✓' : '✕')+'</span>' +
+          '<div class="review-q"><span class="qnum">'+(i+1)+'</span>'+escapeHtml(r.question)+'</div>' +
+        '</div>' +
+        '<div class="review-answers">'+answersHtml+'</div>';
+
+      els.reviewList.appendChild(item);
+    });
+  }
+
+  function escapeHtml(str){
+    var div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  function resetToPaste(){
+    state.quiz = [];
+    state.current = 0;
+    state.answers = [];
+    setView('paste');
+  }
+
+  // ---- events ----
+  els.btnLoad.addEventListener('click', function(){
+    clearError();
+    var raw = els.input.value.trim();
+    if(!raw){
+      showError('Paste a quiz JSON first — or click "use example" to try one.');
+      return;
+    }
+    var result = validateQuiz(raw);
+    if(!result.ok){
+      showError(result.error);
+      return;
+    }
+    startQuiz(result.data);
+  });
+
+  els.btnClear.addEventListener('click', function(){
+    els.input.value = '';
+    clearError();
+    els.input.focus();
+  });
+
+  els.btnExample.addEventListener('click', function(){
+    els.input.value = JSON.stringify(EXAMPLE, null, 2);
+    clearError();
+  });
+
+  els.btnNext.addEventListener('click', goNext);
+  els.btnPrev.addEventListener('click', goPrev);
+  els.btnRestart.addEventListener('click', resetToPaste);
+
+})();
+</script>
+
+</body>
+</html>
