@@ -159,6 +159,112 @@
         margin: 0 0 36px;
       }
 
+      /* ---------- Chunk selector view ---------- */
+      .chunk-back {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: var(--ink-soft);
+        padding: 0 0 28px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        letter-spacing: 0.03em;
+      }
+      .chunk-back:hover {
+        color: var(--ink-blue);
+      }
+      .chunk-eyebrow {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--pen-red);
+        margin: 0 0 10px;
+      }
+      .chunk-heading {
+        font-family: "Fraunces", serif;
+        font-weight: 600;
+        font-size: clamp(26px, 3.8vw, 36px);
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+        margin: 0 0 10px;
+      }
+      .chunk-heading em {
+        font-style: italic;
+        color: var(--ink-blue);
+      }
+      .chunk-sub {
+        color: var(--ink-soft);
+        font-size: 15px;
+        line-height: 1.6;
+        margin: 0 0 32px;
+      }
+      .chunk-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      .chunk-tile {
+        background: var(--card);
+        border: 1.5px solid var(--line);
+        border-radius: var(--radius-md);
+        padding: 20px 16px 18px;
+        cursor: pointer;
+        text-align: center;
+        transition:
+          border-color 140ms ease,
+          box-shadow 140ms ease,
+          transform 120ms ease;
+        box-shadow: var(--shadow-card);
+      }
+      .chunk-tile:hover {
+        border-color: var(--ink-blue);
+        box-shadow: 0 2px 12px rgba(31, 58, 92, 0.13);
+        transform: translateY(-2px);
+      }
+      .chunk-tile:active {
+        transform: translateY(0);
+      }
+      .chunk-tile:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(31, 58, 92, 0.22);
+      }
+      .chunk-tile.disabled {
+        opacity: 0.38;
+        cursor: not-allowed;
+        pointer-events: none;
+      }
+      .chunk-tile .tile-num {
+        font-family: "Fraunces", serif;
+        font-weight: 700;
+        font-size: 34px;
+        line-height: 1;
+        color: var(--ink-blue);
+        margin-bottom: 5px;
+      }
+      .chunk-tile .tile-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+      .chunk-tile.tile-all .tile-num {
+        font-size: 26px;
+        padding-top: 4px;
+      }
+      .chunk-note {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: var(--ink-soft);
+        letter-spacing: 0.02em;
+        margin-top: 8px;
+      }
+
       /* ---------- Course card (EDU 201) ---------- */
       .courses-section {
         margin-bottom: 36px;
@@ -894,6 +1000,24 @@
         </p>
       </section>
 
+      <!-- ===================== CHUNK SELECTOR VIEW ===================== -->
+      <section class="view" id="view-chunk">
+        <button class="chunk-back" id="btn-chunk-back" type="button">
+          ← Back
+        </button>
+        <p class="chunk-eyebrow" id="chunk-eyebrow">EDU 201 · TASUED</p>
+        <h1 class="chunk-heading">
+          How many questions<br />do you want to <em>tackle?</em>
+        </h1>
+        <p class="chunk-sub" id="chunk-sub">
+          Pick a set size — questions are shuffled each time.
+        </p>
+        <div class="chunk-grid" id="chunk-grid">
+          <!-- tiles injected by JS -->
+        </div>
+        <p class="chunk-note" id="chunk-note"></p>
+      </section>
+
       <!-- ===================== QUIZ VIEW ===================== -->
       <section class="view" id="view-quiz">
         <div class="quiz-header-row">
@@ -1064,9 +1188,16 @@
           btnStartEdu201: document.getElementById("btn-start-edu201"),
           views: {
             paste: document.getElementById("view-paste"),
+            chunk: document.getElementById("view-chunk"),
             quiz: document.getElementById("view-quiz"),
             results: document.getElementById("view-results"),
           },
+          // chunk selector
+          chunkBack: document.getElementById("btn-chunk-back"),
+          chunkEyebrow: document.getElementById("chunk-eyebrow"),
+          chunkSub: document.getElementById("chunk-sub"),
+          chunkGrid: document.getElementById("chunk-grid"),
+          chunkNote: document.getElementById("chunk-note"),
           // quiz header
           quizCoursePill: document.getElementById("quiz-course-pill"),
           quizSectionLabel: document.getElementById("quiz-section-label"),
@@ -1108,6 +1239,7 @@
           current: 0,
           answers: [],
           revealed: [], // true once user picks an answer on this question
+          chunkSource: null, // the full normalised array waiting for a chunk pick
         };
 
         /* =====================================================================
@@ -1227,6 +1359,7 @@
           });
           if (name === "paste")
             els.headerMeta.textContent = "paste · answer · grade";
+          if (name === "chunk") els.headerMeta.textContent = "select questions";
           if (name === "quiz") els.headerMeta.textContent = "in progress";
           if (name === "results") els.headerMeta.textContent = "graded";
         }
@@ -1234,8 +1367,30 @@
         /* =====================================================================
      Start quiz
   ===================================================================== */
+        function shuffleOptions(q) {
+          // Build an array of indices and shuffle it
+          var indices = q.options.map(function (_, i) {
+            return i;
+          });
+          for (var i = indices.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var tmp = indices[i];
+            indices[i] = indices[j];
+            indices[j] = tmp;
+          }
+          var newOptions = indices.map(function (i) {
+            return q.options[i];
+          });
+          var newAnswer = indices.indexOf(q.answer);
+          return Object.assign({}, q, {
+            options: newOptions,
+            answer: newAnswer,
+          });
+        }
+
         function startQuiz(data) {
-          state.quiz = data;
+          // Shuffle options on every question
+          state.quiz = data.map(shuffleOptions);
           state.current = 0;
           state.answers = new Array(data.length).fill(null);
           state.revealed = new Array(data.length).fill(false);
@@ -1535,7 +1690,74 @@
           state.current = 0;
           state.answers = [];
           state.revealed = [];
+          state.chunkSource = null;
           setView("paste");
+        }
+
+        /* =====================================================================
+     Chunk selector
+  ===================================================================== */
+        var CHUNK_SIZES = [30, 50, 70, 100];
+
+        function shuffle(arr) {
+          var a = arr.slice();
+          for (var i = a.length - 1; i > 0; i--) {
+            var j = Math.floor(Math.random() * (i + 1));
+            var tmp = a[i];
+            a[i] = a[j];
+            a[j] = tmp;
+          }
+          return a;
+        }
+
+        function openChunkSelector(fullQuiz, label, sublabel) {
+          state.chunkSource = fullQuiz;
+          var total = fullQuiz.length;
+
+          els.chunkEyebrow.textContent = label || "";
+          els.chunkSub.textContent =
+            sublabel || "Pick a set size — questions are shuffled each time.";
+
+          // Build tiles
+          els.chunkGrid.innerHTML = "";
+          var sizes = CHUNK_SIZES.filter(function (n) {
+            return n < total;
+          });
+
+          sizes.forEach(function (n) {
+            var tile = makeTile(String(n), "questions", false);
+            tile.addEventListener("click", function () {
+              var picked = shuffle(fullQuiz).slice(0, n);
+              startQuiz(picked);
+            });
+            els.chunkGrid.appendChild(tile);
+          });
+
+          // "All" tile
+          var allTile = makeTile("All", total + " qs", false);
+          allTile.classList.add("tile-all");
+          allTile.addEventListener("click", function () {
+            startQuiz(shuffle(fullQuiz));
+          });
+          els.chunkGrid.appendChild(allTile);
+
+          els.chunkNote.textContent = total + " questions available in total.";
+          setView("chunk");
+        }
+
+        function makeTile(num, label, disabled) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chunk-tile" + (disabled ? " disabled" : "");
+          btn.innerHTML =
+            '<div class="tile-num">' +
+            num +
+            "</div>" +
+            '<div class="tile-label">' +
+            label +
+            "</div>";
+          if (disabled) btn.setAttribute("disabled", "");
+          return btn;
         }
 
         /* =====================================================================
@@ -1548,7 +1770,15 @@
             );
             return;
           }
-          startQuiz(EDU201_QUIZ);
+          openChunkSelector(
+            EDU201_QUIZ,
+            "EDU 201 · TASUED",
+            "Pick a set size — questions are shuffled each time.",
+          );
+        });
+
+        els.chunkBack.addEventListener("click", function () {
+          setView("paste");
         });
 
         els.btnLoad.addEventListener("click", function () {
@@ -1565,7 +1795,16 @@
             showError(result.error);
             return;
           }
-          startQuiz(result.data);
+          // If large enough, offer chunk selection; otherwise go straight in
+          if (result.data.length > CHUNK_SIZES[0]) {
+            openChunkSelector(
+              result.data,
+              "Custom quiz",
+              "Pick how many questions to attempt.",
+            );
+          } else {
+            startQuiz(result.data);
+          }
         });
 
         els.btnClear.addEventListener("click", function () {
