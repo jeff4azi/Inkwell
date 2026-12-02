@@ -1030,6 +1030,473 @@
         gap: 12px;
         flex-wrap: wrap;
       }
+      /* ---------- Header nav ---------- */
+      .header-right {
+        display: flex;
+        align-items: baseline;
+        gap: 20px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+      .nav-link {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        background: none;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+        padding: 5px 10px;
+        color: var(--ink);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        transition:
+          border-color 120ms ease,
+          color 120ms ease,
+          background 120ms ease;
+      }
+      .nav-link:hover {
+        border-color: var(--ink-blue);
+        color: var(--ink-blue);
+      }
+      .nav-link:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(31, 58, 92, 0.22);
+      }
+      .nav-link.active {
+        background: var(--ink-blue);
+        border-color: var(--ink-blue);
+        color: #f5f2e9;
+      }
+      .nav-count {
+        background: var(--gold-tint);
+        color: var(--gold);
+        border-radius: 3px;
+        padding: 0 6px;
+        font-size: 11px;
+        font-weight: 600;
+      }
+      #app[data-view="quiz"] .nav-link {
+        display: none;
+      }
+      @media (max-width: 560px) {
+        .header-meta {
+          display: none;
+        }
+      }
+
+      /* ---------- Extra buttons ---------- */
+      .btn-sm {
+        padding: 7px 12px;
+        font-size: 12.5px;
+      }
+      .btn-danger {
+        background: var(--pen-red);
+        color: #fff;
+      }
+      .btn-danger:hover {
+        background: #8a3125;
+      }
+      .btn-danger:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(162, 59, 46, 0.28);
+      }
+      .btn-danger-ghost {
+        background: transparent;
+        color: var(--pen-red);
+        border-color: var(--line);
+      }
+      .btn-danger-ghost:hover {
+        background: var(--pen-red-tint);
+        border-color: var(--pen-red);
+      }
+      .btn-danger-ghost:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(162, 59, 46, 0.22);
+      }
+      .btn-quit {
+        margin-left: auto;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        background: none;
+        border: 1px solid var(--line);
+        color: var(--ink-soft);
+        border-radius: 3px;
+        padding: 4px 10px;
+        cursor: pointer;
+        transition:
+          border-color 120ms ease,
+          color 120ms ease,
+          background 120ms ease;
+      }
+      .btn-quit:hover {
+        border-color: var(--pen-red);
+        color: var(--pen-red);
+        background: var(--pen-red-tint);
+      }
+      .btn-quit:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(162, 59, 46, 0.22);
+      }
+      .kbd-hint {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: var(--ink-soft);
+        letter-spacing: 0.02em;
+        margin: 26px 0 0;
+      }
+      @media (hover: none) {
+        .kbd-hint {
+          display: none;
+        }
+      }
+
+      /* ---------- Modal + toast ---------- */
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        background: rgba(42, 38, 34, 0.55);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+      .modal-backdrop.show {
+        display: flex;
+        animation: fadein 160ms ease both;
+      }
+      @keyframes fadein {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      .modal {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        box-shadow: 0 18px 48px rgba(42, 38, 34, 0.3);
+        width: 100%;
+        max-width: 440px;
+        padding: 26px 26px 22px;
+      }
+      .modal h3 {
+        font-family: "Fraunces", serif;
+        font-weight: 600;
+        font-size: 21px;
+        margin: 0 0 10px;
+      }
+      .modal p {
+        margin: 0;
+        color: var(--ink-soft);
+        font-size: 14.5px;
+        line-height: 1.6;
+      }
+      .modal-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: flex-end;
+        margin-top: 22px;
+      }
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: 24px;
+        z-index: 60;
+        transform: translate(-50%, 20px);
+        opacity: 0;
+        pointer-events: none;
+        background: var(--ink);
+        color: var(--paper);
+        font-size: 13px;
+        padding: 11px 16px;
+        border-radius: var(--radius-sm);
+        box-shadow: 0 8px 24px rgba(42, 38, 34, 0.3);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        max-width: calc(100vw - 32px);
+        transition:
+          opacity 180ms ease,
+          transform 180ms ease;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translate(-50%, 0);
+        pointer-events: auto;
+      }
+      .toast button {
+        background: none;
+        border: none;
+        color: #e9c97a;
+        font-weight: 600;
+        font-size: 13px;
+        cursor: pointer;
+        text-decoration: underline;
+        padding: 0;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .modal-backdrop.show,
+        .toast {
+          animation: none;
+          transition: none;
+        }
+      }
+
+      /* ---------- History view ---------- */
+      .stat-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+      @media (max-width: 560px) {
+        .stat-row {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      .stat,
+      .spark-wrap {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-card);
+        padding: 14px 16px;
+      }
+      .stat-num {
+        font-family: "Fraunces", serif;
+        font-weight: 700;
+        font-size: 28px;
+        line-height: 1.1;
+        color: var(--ink-blue);
+      }
+      .stat-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin-top: 4px;
+      }
+      .spark-wrap {
+        margin-bottom: 4px;
+      }
+      .spark {
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        gap: 5px;
+        height: 56px;
+        margin-top: 10px;
+      }
+      .spark::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 60%;
+        border-top: 1px dashed var(--line);
+        pointer-events: none;
+      }
+      .spark span {
+        flex: 1;
+        max-width: 26px;
+        min-width: 4px;
+        border-radius: 2px 2px 0 0;
+        background: var(--ink-blue);
+      }
+      .spark span.fail {
+        background: var(--pen-red);
+      }
+      .hist-toolbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin: 22px 0 14px;
+      }
+      .seg {
+        display: inline-flex;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+      }
+      .seg button {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        background: var(--card);
+        color: var(--ink-soft);
+        border: none;
+        border-right: 1px solid var(--line);
+        padding: 8px 12px;
+        cursor: pointer;
+      }
+      .seg button:last-child {
+        border-right: none;
+      }
+      .seg button:hover {
+        color: var(--ink-blue);
+      }
+      .seg button.active {
+        background: var(--ink-blue);
+        color: #f5f2e9;
+      }
+      .seg button:focus-visible {
+        outline: none;
+        box-shadow: inset 0 0 0 2px rgba(31, 58, 92, 0.4);
+      }
+      .hist-tools {
+        display: flex;
+        gap: 8px;
+      }
+      .hist-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .hist-item {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-card);
+        padding: 16px 18px;
+        display: grid;
+        grid-template-columns: 76px 1fr auto;
+        gap: 16px;
+        align-items: center;
+      }
+      @media (max-width: 560px) {
+        .hist-item {
+          grid-template-columns: 64px 1fr;
+        }
+        .hist-actions {
+          grid-column: 1 / -1;
+        }
+      }
+      .hist-score {
+        text-align: center;
+        border: 2px solid var(--ink-blue);
+        color: var(--ink-blue);
+        border-radius: 6px;
+        padding: 8px 4px;
+      }
+      .hist-score.fail {
+        border-color: var(--pen-red);
+        color: var(--pen-red);
+      }
+      .hist-score .pct {
+        display: block;
+        font-family: "Fraunces", serif;
+        font-weight: 700;
+        font-size: 22px;
+        line-height: 1.1;
+      }
+      .hist-score .frac {
+        display: block;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        color: var(--ink-soft);
+        margin-top: 2px;
+      }
+      .hist-title {
+        font-family: "Fraunces", serif;
+        font-weight: 600;
+        font-size: 16px;
+        line-height: 1.3;
+      }
+      .hist-meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: var(--ink-soft);
+        letter-spacing: 0.02em;
+        margin-top: 5px;
+        line-height: 1.6;
+      }
+      .hist-meta .sep {
+        margin: 0 6px;
+        opacity: 0.4;
+      }
+      .hist-actions {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .hist-nodetail {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        color: var(--ink-soft);
+        letter-spacing: 0.04em;
+      }
+      .hist-empty {
+        text-align: center;
+        color: var(--ink-soft);
+        font-size: 14px;
+        line-height: 1.6;
+        padding: 40px 20px;
+        border: 1.5px dashed var(--line);
+        border-radius: var(--radius-md);
+      }
+      .hist-footer {
+        margin-top: 32px;
+        font-size: 12.5px;
+        color: var(--ink-soft);
+        line-height: 1.7;
+      }
+      .link-danger {
+        background: none;
+        border: none;
+        padding: 0;
+        font: inherit;
+        color: var(--pen-red);
+        text-decoration: underline;
+        cursor: pointer;
+      }
+
+      /* ---------- Results: filter ---------- */
+      .review-tools {
+        display: flex;
+        justify-content: flex-end;
+        margin: 0 0 14px;
+      }
+      .chip-toggle {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        background: transparent;
+        border: 1px solid var(--line);
+        color: var(--ink-soft);
+        border-radius: 3px;
+        padding: 6px 11px;
+        cursor: pointer;
+      }
+      .chip-toggle:hover {
+        border-color: var(--pen-red);
+        color: var(--pen-red);
+      }
+      .chip-toggle.active {
+        background: var(--pen-red-tint);
+        border-color: var(--pen-red);
+        color: var(--pen-red);
+      }
+      .chip-toggle:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(162, 59, 46, 0.22);
+      }
+      .review-list.only-missed .review-item.ok {
+        display: none;
+      }
     </style>
   </head>
   <body>
@@ -1049,8 +1516,13 @@
     <div id="app">
       <header class="site-header">
         <div class="logotype">INKWELL<span class="dot">.</span></div>
-        <div class="header-meta" id="header-meta">
-          paste &middot; answer &middot; grade
+        <div class="header-right">
+          <div class="header-meta" id="header-meta">
+            paste &middot; answer &middot; grade
+          </div>
+          <button class="nav-link" id="btn-nav-history" type="button">
+            History <span class="nav-count" id="nav-count">0</span>
+          </button>
         </div>
       </header>
 
@@ -1162,6 +1634,7 @@
           <span class="timer-pill" id="timer-pill" style="display: none"
             >00:00</span
           >
+          <button class="btn-quit" id="btn-quit" type="button">Quit</button>
         </div>
         <div class="ruler" id="ruler"></div>
         <div class="quiz-meta">
@@ -1209,6 +1682,60 @@
             </button>
           </div>
         </div>
+        <p class="kbd-hint">
+          Keys: A–D or 1–4 to answer &middot; ← → to move between questions
+        </p>
+      </section>
+
+      <!-- ===================== HISTORY VIEW ===================== -->
+      <section class="view" id="view-history">
+        <button class="chunk-back" id="btn-history-back" type="button">
+          ← Back
+        </button>
+        <p class="eyebrow">Your record</p>
+        <h1 class="display">Past <em>results.</em></h1>
+        <p class="lede">
+          Every graded attempt is saved here, in this browser only. Review the
+          marked-up answers or delete what you don't need.
+        </p>
+
+        <div class="stat-row" id="hist-stats"></div>
+        <div class="spark-wrap" id="hist-spark-wrap">
+          <div class="stat-label">Recent scores · oldest → newest</div>
+          <div class="spark" id="hist-spark"></div>
+        </div>
+
+        <div class="hist-toolbar">
+          <div class="seg" id="hist-filter">
+            <button type="button" data-filter="all" class="active">All</button>
+            <button type="button" data-filter="exam">Mock exams</button>
+            <button type="button" data-filter="study">Quick study</button>
+          </div>
+          <div class="hist-tools">
+            <button class="btn btn-ghost btn-sm" id="btn-export" type="button">
+              Export CSV
+            </button>
+            <button
+              class="btn btn-danger-ghost btn-sm"
+              id="btn-hist-clear"
+              type="button"
+            >
+              Clear all
+            </button>
+          </div>
+        </div>
+
+        <div class="hist-list" id="hist-list"></div>
+        <div class="hist-empty" id="hist-empty" style="display: none"></div>
+
+        <p class="hist-footer">
+          Stored locally on this device — nothing is uploaded. Clearing your
+          browser data will also remove it.<br />
+          <button class="link-danger" id="btn-reset-all" type="button">
+            Reset all saved data
+          </button>
+          (results, quiz in progress, pasted draft)
+        </p>
       </section>
 
       <!-- ===================== RESULTS VIEW ===================== -->
@@ -1227,6 +1754,14 @@
             <div class="result-chips" id="result-chips"></div>
           </div>
         </div>
+        <div class="review-tools" id="review-tools" style="display: none">
+          <button
+            class="chip-toggle"
+            id="btn-only-missed"
+            type="button"
+            aria-pressed="false"
+          ></button>
+        </div>
         <div class="review-list" id="review-list"></div>
         <div class="results-actions">
           <button
@@ -1240,9 +1775,32 @@
           <button class="btn btn-ghost" id="btn-restart" type="button">
             Try another quiz
           </button>
+          <button
+            class="btn btn-ghost"
+            id="btn-back-history"
+            type="button"
+            style="display: none"
+          >
+            ← Back to history
+          </button>
         </div>
       </section>
     </div>
+
+    <div class="modal-backdrop" id="modal" aria-hidden="true">
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+        aria-describedby="modal-body"
+      >
+        <h3 id="modal-title"></h3>
+        <p id="modal-body"></p>
+        <div class="modal-actions" id="modal-actions"></div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script>
       (function () {
@@ -1335,6 +1893,9 @@
         var ANSWER_DELAY_MS = 300; // exam-mode feedback pause
         var STORE_KEY = "inkwell_progress_v1";
         var DRAFT_KEY = "inkwell_draft_v1";
+        var HIST_KEY = "inkwell_history_v1";
+        var HIST_MAX = 50; // most recent attempts kept
+        var PASS_PCT = 60;
 
         var els = {
           input: document.getElementById("json-input"),
@@ -1348,6 +1909,7 @@
             chunk: document.getElementById("view-chunk"),
             quiz: document.getElementById("view-quiz"),
             results: document.getElementById("view-results"),
+            history: document.getElementById("view-history"),
           },
           chunkBack: document.getElementById("btn-chunk-back"),
           chunkEyebrow: document.getElementById("chunk-eyebrow"),
@@ -1385,6 +1947,28 @@
           btnRetake: document.getElementById("btn-retake"),
           btnRestart: document.getElementById("btn-restart"),
           headerMeta: document.getElementById("header-meta"),
+          app: document.getElementById("app"),
+          navHistory: document.getElementById("btn-nav-history"),
+          navCount: document.getElementById("nav-count"),
+          btnQuit: document.getElementById("btn-quit"),
+          reviewTools: document.getElementById("review-tools"),
+          btnOnlyMissed: document.getElementById("btn-only-missed"),
+          btnBackHistory: document.getElementById("btn-back-history"),
+          histBack: document.getElementById("btn-history-back"),
+          histStats: document.getElementById("hist-stats"),
+          histSparkWrap: document.getElementById("hist-spark-wrap"),
+          histSpark: document.getElementById("hist-spark"),
+          histFilter: document.querySelectorAll("#hist-filter button"),
+          histList: document.getElementById("hist-list"),
+          histEmpty: document.getElementById("hist-empty"),
+          btnExport: document.getElementById("btn-export"),
+          btnHistClear: document.getElementById("btn-hist-clear"),
+          btnResetAll: document.getElementById("btn-reset-all"),
+          modal: document.getElementById("modal"),
+          modalTitle: document.getElementById("modal-title"),
+          modalBody: document.getElementById("modal-body"),
+          modalActions: document.getElementById("modal-actions"),
+          toast: document.getElementById("toast"),
         };
 
         var LETTERS = ["A", "B", "C", "D", "E", "F", "G", "H"];
@@ -1405,6 +1989,7 @@
           timedOut: false,
           elapsed: 0,
           locked: false,
+          attemptId: "",
         };
         var timerId = null;
         var advanceId = null;
@@ -1433,6 +2018,7 @@
                 timedOut: state.timedOut,
                 elapsed: state.elapsed,
                 label: state.label,
+                attemptId: state.attemptId,
               }),
             );
           } catch (e) {}
@@ -1466,6 +2052,7 @@
             state.timedOut = !!s.timedOut;
             state.elapsed = +s.elapsed || 0;
             state.label = s.label || "";
+            state.attemptId = s.attemptId || newId();
             state.locked = false;
             if (state.finished) {
               showResults();
@@ -1590,7 +2177,7 @@
 
         function startCourse(c) {
           if (!c.quiz) {
-            alert(
+            toast(
               c.code +
                 " questions aren't loaded yet — wait a moment, or check that " +
                 c.file +
@@ -1708,21 +2295,33 @@
         /* =====================================================================
            View switching
         ===================================================================== */
+        var currentView = "paste";
+        var viewing = null; // history entry being reviewed, if any
         function setView(name) {
+          currentView = name;
           Object.keys(els.views).forEach(function (k) {
             els.views[k].classList.toggle("active", k === name);
           });
+          els.app.dataset.view = name;
+          els.navHistory.classList.toggle("active", name === "history");
+          els.navHistory.setAttribute(
+            "aria-pressed",
+            name === "history" ? "true" : "false",
+          );
           if (name === "paste")
             els.headerMeta.textContent = "paste · answer · grade";
           if (name === "chunk") els.headerMeta.textContent = "select questions";
+          if (name === "history") els.headerMeta.textContent = "your record";
           if (name === "quiz")
             els.headerMeta.textContent =
               state.mode === "exam" ? "exam in progress" : "in progress";
           if (name === "results")
-            els.headerMeta.textContent =
-              state.mode === "exam" && state.attempt > 1
+            els.headerMeta.textContent = viewing
+              ? "past result"
+              : state.mode === "exam" && state.attempt > 1
                 ? "graded · retake"
                 : "graded";
+          window.scrollTo(0, 0);
         }
 
         /* =====================================================================
@@ -1755,6 +2354,7 @@
           state.timedOut = false;
           state.elapsed = 0;
           state.locked = false;
+          state.attemptId = newId();
           if (advanceId) clearTimeout(advanceId);
           advanceId = null;
           stopTimer();
@@ -1839,6 +2439,8 @@
             els.difficultyPip.style.display = "none";
           }
           els.timerPill.style.display = exam ? "" : "none";
+          els.btnQuit.style.marginLeft = exam ? "0" : "auto";
+          els.btnQuit.textContent = exam ? "Quit exam" : "Quit";
           updateTimerText();
           els.savedNote.classList.remove("show");
 
@@ -1967,17 +2569,31 @@
               var blank = state.answers.filter(function (a) {
                 return a === null;
               }).length;
-              if (
-                blank > 0 &&
-                !confirm(
-                  "You have " +
+              if (blank > 0) {
+                openModal({
+                  title: "Submit with unanswered questions?",
+                  body:
+                    "You have " +
                     blank +
                     " unanswered question" +
                     (blank === 1 ? "" : "s") +
-                    ". Submit anyway?",
-                )
-              )
+                    ". They will be marked wrong." +
+                    (state.mode === "exam"
+                      ? " The clock keeps running while this is open."
+                      : ""),
+                  actions: [
+                    { label: "Keep working", cls: "btn-ghost", focus: true },
+                    {
+                      label: "Submit exam",
+                      cls: "btn-primary",
+                      onClick: function () {
+                        submitQuiz(false);
+                      },
+                    },
+                  ],
+                });
                 return;
+              }
             }
             submitQuiz(false);
           } else {
@@ -2010,11 +2626,13 @@
               : Math.min(state.duration, Math.max(0, used));
           }
           stopTimer();
+          closeModal();
           save();
+          recordAttempt();
           showResults();
         }
 
-        function showResults() {
+        function computeResults() {
           var correct = 0;
           var results = state.quiz.map(function (q, i) {
             var userIdx = state.answers[i];
@@ -2029,7 +2647,22 @@
               reason: q.reason || null,
             };
           });
-          renderResults(correct, state.quiz.length, results);
+          return { correct: correct, results: results };
+        }
+
+        function showResults() {
+          viewing = null;
+          var c = computeResults();
+          renderResults(c.correct, state.quiz.length, c.results, {
+            mode: state.mode,
+            timedOut: state.timedOut,
+            elapsed: state.elapsed,
+            duration: state.duration,
+            attempt: state.attempt,
+            historic: false,
+          });
+          els.btnRestart.style.display = "";
+          els.btnBackHistory.style.display = "none";
           setView("results");
         }
 
@@ -2040,10 +2673,10 @@
           els.resultChips.appendChild(c);
         }
 
-        function renderResults(correct, total, results) {
+        function renderResults(correct, total, results, meta) {
           var pct = Math.round((correct / total) * 100);
-          var pass = pct >= 60;
-          var exam = state.mode === "exam";
+          var pass = pct >= PASS_PCT;
+          var exam = meta.mode === "exam";
 
           els.stamp.classList.toggle("fail", !pass);
           els.scoreFrac.textContent = correct + "/" + total;
@@ -2054,7 +2687,10 @@
           void els.stamp.offsetWidth;
           els.stamp.style.animation = "";
 
-          if (state.timedOut) {
+          if (meta.historic) {
+            els.resultsTitle.textContent = "Past result";
+            els.resultsSub.textContent = meta.label + " · " + fmtDate(meta.ts);
+          } else if (meta.timedOut) {
             els.resultsTitle.textContent = "Time's up";
             els.resultsSub.textContent =
               "The clock ran out and your answers were submitted automatically.";
@@ -2076,21 +2712,18 @@
           addChip(exam ? "Mock Exam" : "Quick Study");
           if (exam) {
             addChip(
-              "Time " +
-                fmtTime(state.elapsed) +
-                " / " +
-                fmtTime(state.duration),
+              "Time " + fmtTime(meta.elapsed) + " / " + fmtTime(meta.duration),
             );
-            if (state.timedOut) addChip("Time up", "timeup");
-            if (state.attempt > 1)
-              addChip("Retake · Attempt " + state.attempt, "retake");
+            if (meta.timedOut) addChip("Time up", "timeup");
+            if (meta.attempt > 1)
+              addChip("Retake · Attempt " + meta.attempt, "retake");
           }
-          els.btnRetake.style.display = exam ? "" : "none";
+          els.btnRetake.style.display = exam && !meta.historic ? "" : "none";
 
           els.reviewList.innerHTML = "";
           results.forEach(function (r, i) {
             var item = document.createElement("div");
-            item.className = "review-item";
+            item.className = "review-item" + (r.isCorrect ? " ok" : "");
 
             var yourAnswerText =
               r.userIdx === null ? "No answer given" : r.options[r.userIdx];
@@ -2139,6 +2772,24 @@
 
             els.reviewList.appendChild(item);
           });
+
+          var missed = results.filter(function (r) {
+            return !r.isCorrect;
+          }).length;
+          missedCount = missed;
+          els.reviewList.classList.remove("only-missed");
+          syncMissedToggle();
+          els.reviewTools.style.display = missed ? "" : "none";
+        }
+
+        var missedCount = 0;
+        function syncMissedToggle() {
+          var on = els.reviewList.classList.contains("only-missed");
+          els.btnOnlyMissed.classList.toggle("active", on);
+          els.btnOnlyMissed.setAttribute("aria-pressed", on ? "true" : "false");
+          els.btnOnlyMissed.textContent = on
+            ? "Showing missed (" + missedCount + ") · show all"
+            : "Show only missed (" + missedCount + ")";
         }
 
         function escapeHtml(str) {
@@ -2147,20 +2798,609 @@
           return d.innerHTML;
         }
 
-        function resetToPaste() {
+        function clearSession() {
           stopTimer();
           if (advanceId) clearTimeout(advanceId);
           advanceId = null;
+          closeModal();
+          viewing = null;
           state.quiz = [];
           state.current = 0;
           state.answers = [];
           state.revealed = [];
           state.chunkSource = null;
           state.finished = false;
+          state.timedOut = false;
           state.locked = false;
           state.attempt = 1;
+          state.attemptId = "";
           clearSaved();
+        }
+
+        function resetToPaste() {
+          clearSession();
           setView("paste");
+        }
+
+        /* =====================================================================
+           Modal + toast
+        ===================================================================== */
+        var modalReturnFocus = null;
+        var modalCancel = null;
+        var toastTimer = null;
+
+        function openModal(opts) {
+          els.modalTitle.textContent = opts.title;
+          els.modalBody.textContent = opts.body;
+          els.modalActions.innerHTML = "";
+          modalCancel = opts.onCancel || null;
+          var focusBtn = null;
+          opts.actions.forEach(function (a) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "btn " + (a.cls || "btn-ghost");
+            b.textContent = a.label;
+            b.addEventListener("click", function () {
+              closeModal();
+              if (a.onClick) a.onClick();
+            });
+            els.modalActions.appendChild(b);
+            if (a.focus) focusBtn = b;
+          });
+          if (!els.modal.classList.contains("show"))
+            modalReturnFocus = document.activeElement;
+          els.modal.classList.add("show");
+          els.modal.setAttribute("aria-hidden", "false");
+          (focusBtn || els.modalActions.firstChild).focus();
+        }
+
+        function closeModal() {
+          if (!els.modal.classList.contains("show")) return;
+          els.modal.classList.remove("show");
+          els.modal.setAttribute("aria-hidden", "true");
+          if (modalReturnFocus && modalReturnFocus.focus) {
+            try {
+              modalReturnFocus.focus();
+            } catch (e) {}
+          }
+          modalReturnFocus = null;
+        }
+
+        function cancelModal() {
+          var cb = modalCancel;
+          closeModal();
+          if (cb) cb();
+        }
+
+        function hideToast() {
+          els.toast.classList.remove("show");
+        }
+
+        function toast(msg, action) {
+          els.toast.innerHTML = "";
+          var s = document.createElement("span");
+          s.textContent = msg;
+          els.toast.appendChild(s);
+          if (action) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.textContent = action.label;
+            b.addEventListener("click", function () {
+              hideToast();
+              action.onClick();
+            });
+            els.toast.appendChild(b);
+          }
+          els.toast.classList.add("show");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(hideToast, action ? 7000 : 3500);
+        }
+
+        /* =====================================================================
+           Quit an attempt in progress
+        ===================================================================== */
+        function requestQuit() {
+          if (!state.quiz.length || state.finished) return;
+          var exam = state.mode === "exam";
+          var answered = state.answers.filter(function (a) {
+            return a !== null;
+          }).length;
+          var actions = [{ label: "Keep going", cls: "btn-ghost", focus: true }];
+          if (exam && answered > 0)
+            actions.push({
+              label: "Submit now",
+              cls: "btn-primary",
+              onClick: function () {
+                submitQuiz(false);
+              },
+            });
+          actions.push({
+            label: exam ? "Quit & discard" : "Quit quiz",
+            cls: "btn-danger",
+            onClick: function () {
+              resetToPaste();
+              toast(
+                exam
+                  ? "Exam discarded. Nothing was saved."
+                  : "Quiz discarded. Nothing was saved.",
+              );
+            },
+          });
+          openModal({
+            title: exam ? "Quit this exam?" : "Quit this quiz?",
+            body:
+              "Your " +
+              answered +
+              " answer" +
+              (answered === 1 ? "" : "s") +
+              (exam ? " and the timer" : "") +
+              " will be cleared and this attempt won't be saved to your history." +
+              (exam && answered > 0
+                ? " Or submit now to grade what you have."
+                : "") +
+              (exam ? " The clock keeps running while this is open." : ""),
+            actions: actions,
+          });
+        }
+
+        /* =====================================================================
+           History (past results)
+        ===================================================================== */
+        function newId() {
+          return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+        }
+
+        function fmtDate(ts) {
+          try {
+            return new Date(ts).toLocaleString(undefined, {
+              day: "numeric",
+              month: "short",
+              year: "numeric",
+              hour: "2-digit",
+              minute: "2-digit",
+            });
+          } catch (e) {
+            return "";
+          }
+        }
+
+        function pctOf(e) {
+          return Math.round((e.correct / e.total) * 100);
+        }
+
+        function loadHistory() {
+          try {
+            var raw = localStorage.getItem(HIST_KEY);
+            if (!raw) return [];
+            var a = JSON.parse(raw);
+            if (!Array.isArray(a)) return [];
+            return a.filter(function (e) {
+              return (
+                e &&
+                typeof e.id === "string" &&
+                isFinite(e.total) &&
+                e.total > 0 &&
+                isFinite(e.correct)
+              );
+            });
+          } catch (e) {
+            return [];
+          }
+        }
+
+        var hist = loadHistory();
+        var histFilter = "all";
+        var historyReturn = "paste";
+
+        function persistHistory() {
+          // If storage is full, drop the stored answers of the oldest
+          // entries first (their scores are kept) until it fits.
+          while (true) {
+            try {
+              if (hist.length)
+                localStorage.setItem(HIST_KEY, JSON.stringify(hist));
+              else localStorage.removeItem(HIST_KEY);
+              return true;
+            } catch (e) {
+              var stripped = false;
+              for (var i = hist.length - 1; i >= 0; i--) {
+                if (hist[i].details) {
+                  delete hist[i].details;
+                  stripped = true;
+                  break;
+                }
+              }
+              if (!stripped) return false;
+            }
+          }
+        }
+
+        function updateNavCount() {
+          els.navCount.textContent = hist.length;
+        }
+
+        function recordAttempt() {
+          if (!state.attemptId) return;
+          var dup = hist.some(function (e) {
+            return e.id === state.attemptId;
+          });
+          if (dup) return;
+          var c = computeResults();
+          var exam = state.mode === "exam";
+          hist.unshift({
+            id: state.attemptId,
+            ts: Date.now(),
+            label: state.label || "Custom quiz",
+            mode: state.mode,
+            attempt: state.attempt,
+            correct: c.correct,
+            total: state.quiz.length,
+            elapsed: exam ? state.elapsed : 0,
+            duration: exam ? state.duration : 0,
+            timedOut: !!state.timedOut,
+            details: c.results.map(function (r) {
+              return {
+                q: r.question,
+                o: r.options,
+                u: r.userIdx,
+                c: r.correctIdx,
+                r: r.reason,
+              };
+            }),
+          });
+          if (hist.length > HIST_MAX) hist.length = HIST_MAX;
+          if (!persistHistory())
+            toast("Couldn't save this result — browser storage is full or blocked.");
+          updateNavCount();
+        }
+
+        function filteredHistory() {
+          return hist.filter(function (e) {
+            return histFilter === "all" || e.mode === histFilter;
+          });
+        }
+
+        function statCell(num, label) {
+          var d = document.createElement("div");
+          d.className = "stat";
+          var n = document.createElement("div");
+          n.className = "stat-num";
+          n.textContent = num;
+          var l = document.createElement("div");
+          l.className = "stat-label";
+          l.textContent = label;
+          d.appendChild(n);
+          d.appendChild(l);
+          return d;
+        }
+
+        function renderHistory() {
+          updateNavCount();
+          Array.prototype.forEach.call(els.histFilter, function (b) {
+            b.classList.toggle("active", b.dataset.filter === histFilter);
+          });
+          var list = filteredHistory();
+
+          // stats
+          els.histStats.innerHTML = "";
+          if (list.length) {
+            var pcts = list.map(pctOf);
+            var avg = Math.round(
+              pcts.reduce(function (a, b) {
+                return a + b;
+              }, 0) / pcts.length,
+            );
+            var best = Math.max.apply(null, pcts);
+            var passed = pcts.filter(function (p) {
+              return p >= PASS_PCT;
+            }).length;
+            els.histStats.appendChild(statCell(String(list.length), "Attempts"));
+            els.histStats.appendChild(statCell(avg + "%", "Average"));
+            els.histStats.appendChild(statCell(best + "%", "Best"));
+            els.histStats.appendChild(
+              statCell(passed + "/" + list.length, "Passed"),
+            );
+          }
+
+          // sparkline (last 10, oldest → newest)
+          els.histSpark.innerHTML = "";
+          els.histSparkWrap.style.display = list.length > 1 ? "" : "none";
+          list
+            .slice(0, 10)
+            .reverse()
+            .forEach(function (e) {
+              var p = pctOf(e);
+              var s = document.createElement("span");
+              s.style.height = Math.max(p, 4) + "%";
+              s.className = p >= PASS_PCT ? "" : "fail";
+              s.title = p + "% · " + e.label + " · " + fmtDate(e.ts);
+              els.histSpark.appendChild(s);
+            });
+
+          // list
+          els.histList.innerHTML = "";
+          els.btnExport.disabled = !hist.length;
+          els.btnHistClear.disabled = !hist.length;
+          if (!list.length) {
+            els.histEmpty.style.display = "";
+            els.histEmpty.textContent = hist.length
+              ? "No results match this filter."
+              : "No results yet. Finish a quiz or mock exam and it will show up here.";
+            return;
+          }
+          els.histEmpty.style.display = "none";
+
+          list.forEach(function (e) {
+            var pct = pctOf(e);
+            var row = document.createElement("div");
+            row.className = "hist-item";
+
+            var score = document.createElement("div");
+            score.className = "hist-score" + (pct >= PASS_PCT ? "" : " fail");
+            var sp = document.createElement("span");
+            sp.className = "pct";
+            sp.textContent = pct + "%";
+            var sf = document.createElement("span");
+            sf.className = "frac";
+            sf.textContent = e.correct + "/" + e.total;
+            score.appendChild(sp);
+            score.appendChild(sf);
+
+            var info = document.createElement("div");
+            var title = document.createElement("div");
+            title.className = "hist-title";
+            title.textContent = e.label;
+            var meta = document.createElement("div");
+            meta.className = "hist-meta";
+            var bits = [e.mode === "exam" ? "Mock exam" : "Quick study", fmtDate(e.ts)];
+            if (e.mode === "exam" && e.duration)
+              bits.push(
+                "⏱ " + fmtTime(e.elapsed) + " / " + fmtTime(e.duration),
+              );
+            if (e.timedOut) bits.push("time up");
+            if (e.attempt > 1) bits.push("retake #" + e.attempt);
+            bits.forEach(function (t, i) {
+              if (i) {
+                var sep = document.createElement("span");
+                sep.className = "sep";
+                sep.textContent = "·";
+                meta.appendChild(sep);
+              }
+              meta.appendChild(document.createTextNode(t));
+            });
+            info.appendChild(title);
+            info.appendChild(meta);
+
+            var actions = document.createElement("div");
+            actions.className = "hist-actions";
+            if (e.details) {
+              var rv = document.createElement("button");
+              rv.type = "button";
+              rv.className = "btn btn-ghost btn-sm";
+              rv.textContent = "Review";
+              rv.addEventListener("click", function () {
+                openEntry(e.id);
+              });
+              actions.appendChild(rv);
+            } else {
+              var nd = document.createElement("span");
+              nd.className = "hist-nodetail";
+              nd.textContent = "answers not kept";
+              actions.appendChild(nd);
+            }
+            var del = document.createElement("button");
+            del.type = "button";
+            del.className = "btn btn-danger-ghost btn-sm";
+            del.textContent = "Delete";
+            del.addEventListener("click", function () {
+              deleteEntry(e.id);
+            });
+            actions.appendChild(del);
+
+            row.appendChild(score);
+            row.appendChild(info);
+            row.appendChild(actions);
+            els.histList.appendChild(row);
+          });
+        }
+
+        function findEntry(id) {
+          return (
+            hist.filter(function (e) {
+              return e.id === id;
+            })[0] || null
+          );
+        }
+
+        function openHistory() {
+          if (currentView === "quiz") return;
+          if (currentView !== "history" && !viewing) historyReturn = currentView;
+          viewing = null;
+          renderHistory();
+          setView("history");
+        }
+
+        function closeHistory() {
+          viewing = null;
+          if (historyReturn === "results" && state.finished && state.quiz.length)
+            showResults();
+          else if (historyReturn === "chunk" && state.chunkSource)
+            setView("chunk");
+          else setView("paste");
+        }
+
+        function openEntry(id) {
+          var e = findEntry(id);
+          if (!e || !e.details) {
+            toast("The answers for this result weren't kept.");
+            return;
+          }
+          viewing = e;
+          var results = e.details.map(function (d) {
+            return {
+              question: d.q,
+              options: d.o,
+              userIdx: d.u,
+              correctIdx: d.c,
+              isCorrect: d.u === d.c,
+              reason: d.r || null,
+            };
+          });
+          renderResults(e.correct, e.total, results, {
+            mode: e.mode,
+            timedOut: e.timedOut,
+            elapsed: e.elapsed,
+            duration: e.duration,
+            attempt: e.attempt,
+            historic: true,
+            ts: e.ts,
+            label: e.label,
+          });
+          els.btnRestart.style.display = "none";
+          els.btnBackHistory.style.display = "";
+          setView("results");
+        }
+
+        function deleteEntry(id) {
+          var idx = hist.findIndex(function (e) {
+            return e.id === id;
+          });
+          if (idx === -1) return;
+          var removed = hist.splice(idx, 1)[0];
+          persistHistory();
+          renderHistory();
+          toast("Result deleted.", {
+            label: "Undo",
+            onClick: function () {
+              hist.push(removed);
+              hist.sort(function (a, b) {
+                return b.ts - a.ts;
+              });
+              persistHistory();
+              renderHistory();
+            },
+          });
+        }
+
+        function clearAllHistory() {
+          if (!hist.length) return;
+          var n = hist.length;
+          openModal({
+            title: "Clear all past results?",
+            body:
+              "This permanently deletes " +
+              n +
+              " saved result" +
+              (n === 1 ? "" : "s") +
+              ", including their marked answers. It can't be undone.",
+            actions: [
+              { label: "Cancel", cls: "btn-ghost", focus: true },
+              {
+                label: "Clear all",
+                cls: "btn-danger",
+                onClick: function () {
+                  hist = [];
+                  persistHistory();
+                  renderHistory();
+                  toast("Past results cleared.");
+                },
+              },
+            ],
+          });
+        }
+
+        function resetAllData() {
+          openModal({
+            title: "Reset all saved data?",
+            body:
+              "This deletes your past results, any quiz in progress and the pasted draft stored in this browser. It can't be undone.",
+            actions: [
+              { label: "Cancel", cls: "btn-ghost", focus: true },
+              {
+                label: "Reset everything",
+                cls: "btn-danger",
+                onClick: function () {
+                  hist = [];
+                  try {
+                    localStorage.removeItem(HIST_KEY);
+                    localStorage.removeItem(STORE_KEY);
+                    localStorage.removeItem(DRAFT_KEY);
+                  } catch (e) {}
+                  els.input.value = "";
+                  clearError();
+                  clearSession();
+                  historyReturn = "paste";
+                  renderHistory();
+                  toast("All saved data cleared.");
+                },
+              },
+            ],
+          });
+        }
+
+        function csvCell(v) {
+          v = String(v == null ? "" : v);
+          return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+        }
+
+        function exportCsv() {
+          if (!hist.length) {
+            toast("Nothing to export yet.");
+            return;
+          }
+          var rows = [
+            [
+              "Date",
+              "Quiz",
+              "Mode",
+              "Attempt",
+              "Correct",
+              "Total",
+              "Percent",
+              "Result",
+              "Time used (s)",
+              "Time limit (s)",
+              "Timed out",
+            ],
+          ];
+          hist
+            .slice()
+            .reverse()
+            .forEach(function (e) {
+              var p = pctOf(e);
+              rows.push([
+                new Date(e.ts).toISOString(),
+                e.label,
+                e.mode === "exam" ? "Mock exam" : "Quick study",
+                e.attempt || 1,
+                e.correct,
+                e.total,
+                p,
+                p >= PASS_PCT ? "Pass" : "Retry",
+                e.elapsed || "",
+                e.duration || "",
+                e.timedOut ? "yes" : "no",
+              ]);
+            });
+          var csv =
+            "\uFEFF" +
+            rows
+              .map(function (r) {
+                return r.map(csvCell).join(",");
+              })
+              .join("\r\n");
+          var blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download =
+            "inkwell-results-" + new Date().toISOString().slice(0, 10) + ".csv";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(function () {
+            URL.revokeObjectURL(url);
+          }, 1000);
         }
 
         /* =====================================================================
@@ -2313,6 +3553,80 @@
           } catch (e) {}
         });
 
+        els.btnQuit.addEventListener("click", requestQuit);
+        els.navHistory.addEventListener("click", function () {
+          if (currentView === "history") closeHistory();
+          else openHistory();
+        });
+        els.histBack.addEventListener("click", closeHistory);
+        els.btnBackHistory.addEventListener("click", openHistory);
+        Array.prototype.forEach.call(els.histFilter, function (b) {
+          b.addEventListener("click", function () {
+            histFilter = b.dataset.filter;
+            renderHistory();
+          });
+        });
+        els.btnExport.addEventListener("click", exportCsv);
+        els.btnHistClear.addEventListener("click", clearAllHistory);
+        els.btnResetAll.addEventListener("click", resetAllData);
+        els.btnOnlyMissed.addEventListener("click", function () {
+          els.reviewList.classList.toggle("only-missed");
+          syncMissedToggle();
+        });
+        els.modal.addEventListener("mousedown", function (ev) {
+          if (ev.target === els.modal) cancelModal();
+        });
+
+        document.addEventListener("keydown", function (ev) {
+          if (els.modal.classList.contains("show")) {
+            if (ev.key === "Escape") {
+              ev.preventDefault();
+              cancelModal();
+            } else if (ev.key === "Tab") {
+              var btns = els.modalActions.querySelectorAll("button");
+              if (!btns.length) return;
+              var first = btns[0];
+              var last = btns[btns.length - 1];
+              if (ev.shiftKey && document.activeElement === first) {
+                ev.preventDefault();
+                last.focus();
+              } else if (!ev.shiftKey && document.activeElement === last) {
+                ev.preventDefault();
+                first.focus();
+              }
+            }
+            return;
+          }
+          if (currentView !== "quiz" || state.finished || state.locked) return;
+          if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+          var tag = ev.target && ev.target.tagName;
+          if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+          var k = ev.key;
+          if (k === "ArrowRight") {
+            if (!els.btnNext.disabled) {
+              ev.preventDefault();
+              goNext();
+            }
+            return;
+          }
+          if (k === "ArrowLeft") {
+            ev.preventDefault();
+            goPrev();
+            return;
+          }
+          var idx = -1;
+          if (/^[1-9]$/.test(k)) idx = +k - 1;
+          else if (/^[a-hA-H]$/.test(k)) idx = k.toUpperCase().charCodeAt(0) - 65;
+          var q = state.quiz[state.current];
+          if (idx >= 0 && q && idx < q.options.length) {
+            var rev = state.mode === "study" && state.revealed[state.current];
+            if (!rev) {
+              ev.preventDefault();
+              onPick(idx);
+            }
+          }
+        });
+
         els.btnNext.addEventListener("click", goNext);
         els.btnPrev.addEventListener("click", goPrev);
         els.btnRetake.addEventListener("click", retakeExam);
@@ -2331,6 +3645,7 @@
 
         renderCourseCards();
         COURSES.forEach(loadCourse);
+        updateNavCount();
         try {
           var draft = localStorage.getItem(DRAFT_KEY);
           if (draft) els.input.value = draft;
