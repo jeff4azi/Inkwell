@@ -29,894 +29,324 @@
         --shadow-card:
           0 1px 2px rgba(42, 38, 34, 0.06), 0 6px 16px rgba(42, 38, 34, 0.07);
       }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html,
-      body {
-        margin: 0;
-        padding: 0;
-        min-height: 100%;
-        background: var(--paper);
-        color: var(--ink);
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0; padding: 0; min-height: 100%;
+        background: var(--paper); color: var(--ink);
         font-family: "Inter", sans-serif;
       }
-
       body {
-        background-image: radial-gradient(
-          circle at 1px 1px,
-          rgba(42, 38, 34, 0.05) 1px,
-          transparent 0
-        );
+        background-image: radial-gradient(circle at 1px 1px, rgba(42, 38, 34, 0.05) 1px, transparent 0);
         background-size: 3px 3px;
         background-attachment: fixed;
       }
-
-      .noise-layer {
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        z-index: 0;
-        opacity: 0.5;
-        mix-blend-mode: multiply;
-      }
-
-      #app {
-        position: relative;
-        z-index: 1;
-        max-width: 760px;
-        margin: 0 auto;
-        padding: 0 24px 96px;
-      }
-
-      a {
-        color: inherit;
-      }
+      #app { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; padding: 0 24px 96px; }
+      a { color: inherit; }
 
       /* ---------- Header ---------- */
       .site-header {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        padding: 40px 0 28px;
-        border-bottom: 1px solid var(--line);
-        margin-bottom: 44px;
+        display: flex; align-items: baseline; justify-content: space-between;
+        padding: 40px 0 28px; border-bottom: 1px solid var(--line); margin-bottom: 44px;
       }
       .logotype {
-        font-family: "Fraunces", serif;
-        font-weight: 700;
-        font-size: 22px;
-        letter-spacing: 0.01em;
-        display: flex;
-        align-items: baseline;
-        gap: 8px;
+        font-family: "Fraunces", serif; font-weight: 700; font-size: 22px;
+        letter-spacing: 0.01em; display: flex; align-items: baseline; gap: 8px;
       }
-      .logotype .dot {
-        color: var(--pen-red);
-        font-size: 22px;
-        line-height: 0;
-      }
+      .logotype .dot { color: var(--pen-red); font-size: 22px; line-height: 0; }
       .header-meta {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 12px;
-        color: var(--ink-soft);
-        letter-spacing: 0.03em;
-        text-transform: uppercase;
+        font-family: "JetBrains Mono", monospace; font-size: 12px;
+        color: var(--ink-soft); letter-spacing: 0.03em; text-transform: uppercase;
       }
 
       /* ---------- Views ---------- */
-      .view {
-        display: none;
-      }
-      .view.active {
-        display: block;
-        animation: rise 420ms ease both;
-      }
+      .view { display: none; }
+      .view.active { display: block; animation: rise 420ms ease both; }
       @keyframes rise {
-        from {
-          opacity: 0;
-          transform: translateY(10px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
       }
-      @media (prefers-reduced-motion: reduce) {
-        .view.active {
-          animation: none;
-        }
-      }
+      @media (prefers-reduced-motion: reduce) { .view.active { animation: none; } }
 
       /* ---------- Paste view ---------- */
       .eyebrow {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 12px;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--pen-red);
-        margin: 0 0 14px;
+        font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 0.08em;
+        text-transform: uppercase; color: var(--pen-red); margin: 0 0 14px;
       }
       h1.display {
-        font-family: "Fraunces", serif;
-        font-weight: 600;
-        font-size: clamp(30px, 4.4vw, 42px);
-        line-height: 1.15;
-        letter-spacing: -0.01em;
-        margin: 0 0 16px;
+        font-family: "Fraunces", serif; font-weight: 600; font-size: clamp(30px, 4.4vw, 42px);
+        line-height: 1.15; letter-spacing: -0.01em; margin: 0 0 16px;
       }
-      h1.display em {
-        font-style: italic;
-        color: var(--ink-blue);
-      }
-      .lede {
-        color: var(--ink-soft);
-        font-size: 16px;
-        line-height: 1.6;
-        max-width: 52ch;
-        margin: 0 0 36px;
-      }
+      h1.display em { font-style: italic; color: var(--ink-blue); }
+      .lede { color: var(--ink-soft); font-size: 16px; line-height: 1.6; max-width: 52ch; margin: 0 0 36px; }
 
       /* ---------- Chunk selector view ---------- */
       .chunk-back {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 12px;
-        background: none;
-        border: none;
-        cursor: pointer;
-        color: var(--ink-soft);
-        padding: 0 0 28px;
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        letter-spacing: 0.03em;
+        font-family: "JetBrains Mono", monospace; font-size: 12px; background: none; border: none;
+        cursor: pointer; color: var(--ink-soft); padding: 0 0 28px; display: flex;
+        align-items: center; gap: 6px; letter-spacing: 0.03em;
       }
-      .chunk-back:hover {
-        color: var(--ink-blue);
-      }
+      .chunk-back:hover { color: var(--ink-blue); }
       .chunk-eyebrow {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 12px;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--pen-red);
-        margin: 0 0 10px;
+        font-family: "JetBrains Mono", monospace; font-size: 12px; letter-spacing: 0.08em;
+        text-transform: uppercase; color: var(--pen-red); margin: 0 0 10px;
       }
       .chunk-heading {
-        font-family: "Fraunces", serif;
-        font-weight: 600;
-        font-size: clamp(26px, 3.8vw, 36px);
-        line-height: 1.2;
-        letter-spacing: -0.01em;
-        margin: 0 0 10px;
+        font-family: "Fraunces", serif; font-weight: 600; font-size: clamp(26px, 3.8vw, 36px);
+        line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 10px;
       }
-      .chunk-heading em {
-        font-style: italic;
-        color: var(--ink-blue);
-      }
-      .chunk-sub {
-        color: var(--ink-soft);
-        font-size: 15px;
-        line-height: 1.6;
-        margin: 0 0 32px;
-      }
+      .chunk-heading em { font-style: italic; color: var(--ink-blue); }
+      .chunk-sub { color: var(--ink-soft); font-size: 15px; line-height: 1.6; margin: 0 0 32px; }
       .chunk-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
-        gap: 12px;
-        margin-bottom: 12px;
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        gap: 12px; margin-bottom: 12px;
       }
       .chunk-tile {
-        background: var(--card);
-        border: 1.5px solid var(--line);
-        border-radius: var(--radius-md);
-        padding: 20px 16px 18px;
-        cursor: pointer;
-        text-align: center;
-        transition:
-          border-color 140ms ease,
-          box-shadow 140ms ease,
-          transform 120ms ease;
+        background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius-md);
+        padding: 20px 16px 18px; cursor: pointer; text-align: center;
+        transition: border-color 140ms ease, box-shadow 140ms ease, transform 120ms ease;
         box-shadow: var(--shadow-card);
       }
       .chunk-tile:hover {
-        border-color: var(--ink-blue);
-        box-shadow: 0 2px 12px rgba(31, 58, 92, 0.13);
+        border-color: var(--ink-blue); box-shadow: 0 2px 12px rgba(31, 58, 92, 0.13);
         transform: translateY(-2px);
       }
-      .chunk-tile:active {
-        transform: translateY(0);
-      }
-      .chunk-tile:focus-visible {
-        outline: none;
-        box-shadow: 0 0 0 3px rgba(31, 58, 92, 0.22);
-      }
-      .chunk-tile.disabled {
-        opacity: 0.38;
-        cursor: not-allowed;
-        pointer-events: none;
-      }
+      .chunk-tile:active { transform: translateY(0); }
+      .chunk-tile:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(31, 58, 92, 0.22); }
+      .chunk-tile.disabled { opacity: 0.38; cursor: not-allowed; pointer-events: none; }
       .chunk-tile .tile-num {
-        font-family: "Fraunces", serif;
-        font-weight: 700;
-        font-size: 34px;
-        line-height: 1;
-        color: var(--ink-blue);
-        margin-bottom: 5px;
+        font-family: "Fraunces", serif; font-weight: 700; font-size: 34px; line-height: 1;
+        color: var(--ink-blue); margin-bottom: 5px;
       }
       .chunk-tile .tile-label {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 11px;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-        color: var(--ink-soft);
+        font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.05em;
+        text-transform: uppercase; color: var(--ink-soft);
       }
-      .chunk-tile.tile-all .tile-num {
-        font-size: 26px;
-        padding-top: 4px;
-      }
+      .chunk-tile.tile-all .tile-num { font-size: 26px; padding-top: 4px; }
       .chunk-note {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 11px;
-        color: var(--ink-soft);
-        letter-spacing: 0.02em;
-        margin-top: 8px;
+        font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--ink-soft);
+        letter-spacing: 0.02em; margin-top: 8px;
       }
 
-      /* ---------- Course card (EDU 201) ---------- */
-      .courses-section {
-        margin-bottom: 36px;
-      }
+      /* ---------- Course cards ---------- */
+      .courses-section { margin-bottom: 36px; }
       .courses-section-label {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 11px;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--ink-soft);
-        margin: 0 0 14px;
+        font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.08em;
+        text-transform: uppercase; color: var(--ink-soft); margin: 0 0 14px;
       }
+      .course-list { display: flex; flex-direction: column; gap: 12px; }
       .course-card {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: var(--radius-md);
-        box-shadow: var(--shadow-card);
-        padding: 20px 22px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        flex-wrap: wrap;
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-md);
+        box-shadow: var(--shadow-card); padding: 20px 22px; display: flex;
+        align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
       }
-      .course-card-info {
-        flex: 1 1 auto;
-      }
-      .course-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        margin-bottom: 8px;
-      }
+      .course-card-info { flex: 1 1 auto; }
+      .course-badge { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 8px; }
       .course-badge .code {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 11px;
-        font-weight: 600;
-        letter-spacing: 0.06em;
-        background: var(--ink-blue);
-        color: #f5f2e9;
-        padding: 3px 8px;
-        border-radius: 3px;
-        text-transform: uppercase;
+        font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 600;
+        letter-spacing: 0.06em; background: var(--ink-blue); color: #f5f2e9;
+        padding: 3px 8px; border-radius: 3px; text-transform: uppercase;
       }
       .course-badge .uni {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 11px;
-        color: var(--ink-soft);
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
+        font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--ink-soft);
+        letter-spacing: 0.04em; text-transform: uppercase;
       }
-      .course-title {
-        font-family: "Fraunces", serif;
-        font-weight: 600;
-        font-size: 17px;
-        margin: 0 0 5px;
-        line-height: 1.3;
-      }
-      .course-meta {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 11px;
-        color: var(--ink-soft);
-        letter-spacing: 0.02em;
-      }
-      .course-meta .sep {
-        margin: 0 6px;
-        opacity: 0.4;
-      }
+      .course-title { font-family: "Fraunces", serif; font-weight: 600; font-size: 17px; margin: 0 0 5px; line-height: 1.3; }
+      .course-meta { font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--ink-soft); letter-spacing: 0.02em; }
+      .course-meta .sep { margin: 0 6px; opacity: 0.4; }
+      .course-meta .load-failed { color: var(--pen-red); }
 
       /* ---------- Paste card ---------- */
       .paste-card {
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: var(--radius-md);
-        box-shadow: var(--shadow-card);
-        padding: 22px;
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-md);
+        box-shadow: var(--shadow-card); padding: 22px;
       }
-      .paste-card-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 12px;
-      }
-      .field-label {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 12px;
-        color: var(--ink-soft);
-        letter-spacing: 0.03em;
-      }
+      .paste-card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+      .field-label { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--ink-soft); letter-spacing: 0.03em; }
       .try-example {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 12px;
-        background: none;
-        border: none;
-        cursor: pointer;
-        color: var(--ink-blue);
-        text-decoration: underline;
-        text-underline-offset: 3px;
-        padding: 2px;
+        font-family: "JetBrains Mono", monospace; font-size: 12px; background: none; border: none;
+        cursor: pointer; color: var(--ink-blue); text-decoration: underline;
+        text-underline-offset: 3px; padding: 2px;
       }
-      .try-example:hover {
-        color: var(--pen-red);
-      }
-
+      .try-example:hover { color: var(--pen-red); }
       textarea#json-input {
-        width: 100%;
-        min-height: 260px;
-        resize: vertical;
-        background: repeating-linear-gradient(
-          to bottom,
-          transparent 0px,
-          transparent 27px,
-          var(--line) 28px
-        );
-        background-color: #fdfcf8;
-        border: 1px solid var(--line);
-        border-radius: var(--radius-sm);
-        padding: 12px 14px;
-        font-family: "JetBrains Mono", monospace;
-        font-size: 13px;
-        line-height: 28px;
-        color: var(--ink);
-        outline: none;
+        width: 100%; min-height: 260px; resize: vertical;
+        background: repeating-linear-gradient(to bottom, transparent 0px, transparent 27px, var(--line) 28px);
+        background-color: #fdfcf8; border: 1px solid var(--line); border-radius: var(--radius-sm);
+        padding: 12px 14px; font-family: "JetBrains Mono", monospace; font-size: 13px;
+        line-height: 28px; color: var(--ink); outline: none;
       }
-      textarea#json-input:focus-visible {
-        border-color: var(--ink-blue);
-        box-shadow: 0 0 0 3px rgba(31, 58, 92, 0.15);
-      }
-      textarea#json-input::placeholder {
-        color: #9c9585;
-      }
-
+      textarea#json-input:focus-visible { border-color: var(--ink-blue); box-shadow: 0 0 0 3px rgba(31, 58, 92, 0.15); }
+      textarea#json-input::placeholder { color: #9c9585; }
       .error-box {
-        display: none;
-        margin-top: 12px;
-        padding: 12px 14px;
-        background: var(--pen-red-tint);
-        border-left: 3px solid var(--pen-red);
-        border-radius: 2px;
-        font-family: "JetBrains Mono", monospace;
-        font-size: 13px;
-        color: #7a2c22;
+        display: none; margin-top: 12px; padding: 12px 14px; background: var(--pen-red-tint);
+        border-left: 3px solid var(--pen-red); border-radius: 2px;
+        font-family: "JetBrains Mono", monospace; font-size: 13px; color: #7a2c22;
       }
-      .error-box.show {
-        display: block;
-      }
-
-      .paste-actions {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        margin-top: 18px;
-      }
+      .error-box.show { display: block; }
+      .paste-actions { display: flex; align-items: center; gap: 14px; margin-top: 18px; }
 
       .btn {
-        font-family: "Inter", sans-serif;
-        font-weight: 600;
-        font-size: 14px;
-        border-radius: var(--radius-sm);
-        border: 1px solid transparent;
-        padding: 11px 20px;
-        cursor: pointer;
-        letter-spacing: 0.01em;
-        transition:
-          transform 120ms ease,
-          background 120ms ease,
-          border-color 120ms ease;
+        font-family: "Inter", sans-serif; font-weight: 600; font-size: 14px;
+        border-radius: var(--radius-sm); border: 1px solid transparent; padding: 11px 20px;
+        cursor: pointer; letter-spacing: 0.01em;
+        transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
       }
-      .btn:active {
-        transform: translateY(1px);
-      }
-      .btn-primary {
-        background: var(--ink-blue);
-        color: #f5f2e9;
-      }
-      .btn-primary:hover {
-        background: var(--ink-blue-dim);
-      }
-      .btn-primary:disabled {
-        background: #b7b0a0;
-        cursor: not-allowed;
-      }
-      .btn-primary:focus-visible {
-        box-shadow: 0 0 0 3px rgba(31, 58, 92, 0.25);
-        outline: none;
-      }
-      .btn-ghost {
-        background: transparent;
-        color: var(--ink);
-        border-color: var(--line);
-      }
-      .btn-ghost:hover {
-        border-color: var(--ink-blue);
-        color: var(--ink-blue);
-      }
-      .btn-ghost:focus-visible {
-        outline: none;
-        box-shadow: 0 0 0 3px rgba(31, 58, 92, 0.2);
-      }
+      .btn:active { transform: translateY(1px); }
+      .btn-primary { background: var(--ink-blue); color: #f5f2e9; }
+      .btn-primary:hover { background: var(--ink-blue-dim); }
+      .btn-primary:disabled { background: #b7b0a0; cursor: not-allowed; }
+      .btn-primary:focus-visible { box-shadow: 0 0 0 3px rgba(31, 58, 92, 0.25); outline: none; }
+      .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+      .btn-ghost:hover { border-color: var(--ink-blue); color: var(--ink-blue); }
+      .btn-ghost:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(31, 58, 92, 0.2); }
 
-      .format-hint {
-        margin-top: 36px;
-        font-size: 13px;
-        color: var(--ink-soft);
-        line-height: 1.7;
-      }
-      .format-hint code {
-        font-family: "JetBrains Mono", monospace;
-        background: var(--paper-deep);
-        padding: 1px 6px;
-        border-radius: 3px;
-        font-size: 12px;
-      }
+      .format-hint { margin-top: 36px; font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+      .format-hint code { font-family: "JetBrains Mono", monospace; background: var(--paper-deep); padding: 1px 6px; border-radius: 3px; font-size: 12px; }
 
       /* ---------- Quiz view ---------- */
-      .quiz-header-row {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin-bottom: 10px;
-        flex-wrap: wrap;
-      }
+      .quiz-header-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
       .quiz-course-pill {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 11px;
-        font-weight: 600;
-        letter-spacing: 0.06em;
-        background: var(--ink-blue);
-        color: #f5f2e9;
-        padding: 3px 8px;
-        border-radius: 3px;
-        text-transform: uppercase;
-        white-space: nowrap;
+        font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 600;
+        letter-spacing: 0.06em; background: var(--ink-blue); color: #f5f2e9;
+        padding: 3px 8px; border-radius: 3px; text-transform: uppercase; white-space: nowrap;
       }
       .quiz-section-label {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 11px;
-        color: var(--ink-soft);
-        letter-spacing: 0.03em;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--ink-soft);
+        letter-spacing: 0.03em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       }
       .difficulty-pip {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 10px;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        padding: 2px 7px;
-        border-radius: 2px;
-        white-space: nowrap;
+        font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.06em;
+        text-transform: uppercase; padding: 2px 7px; border-radius: 2px; white-space: nowrap;
       }
-      .difficulty-pip.easy {
-        background: var(--gold-tint);
-        color: var(--gold);
-      }
-      .difficulty-pip.medium {
-        background: #e0ecf4;
-        color: #1f3a5c;
-      }
-      .difficulty-pip.hard {
-        background: var(--pen-red-tint);
-        color: var(--pen-red);
-      }
+      .difficulty-pip.easy { background: var(--gold-tint); color: var(--gold); }
+      .difficulty-pip.medium { background: #e0ecf4; color: #1f3a5c; }
+      .difficulty-pip.hard { background: var(--pen-red-tint); color: var(--pen-red); }
 
-      .ruler {
-        display: flex;
-        gap: 5px;
-        margin-bottom: 8px;
-      }
-      .ruler .tick {
-        flex: 1;
-        height: 5px;
-        border-radius: 2px;
-        background: var(--line);
-        transition: background 200ms ease;
-      }
-      .ruler .tick.answered {
-        background: var(--gold);
-      }
-      .ruler .tick.current {
-        background: var(--ink-blue);
-      }
+      .ruler { display: flex; gap: 5px; margin-bottom: 8px; }
+      .ruler .tick { flex: 1; height: 5px; border-radius: 2px; background: var(--line); transition: background 200ms ease; }
+      .ruler .tick.answered { background: var(--gold); }
+      .ruler .tick.current { background: var(--ink-blue); }
 
       .quiz-meta {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        font-family: "JetBrains Mono", monospace;
-        font-size: 12px;
-        color: var(--ink-soft);
-        margin-bottom: 28px;
-        letter-spacing: 0.02em;
+        display: flex; justify-content: space-between; align-items: center;
+        font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--ink-soft);
+        margin-bottom: 28px; letter-spacing: 0.02em;
       }
-
       .question-text {
-        font-family: "Fraunces", serif;
-        font-weight: 600;
-        font-size: clamp(22px, 3vw, 28px);
-        line-height: 1.35;
-        margin: 0 0 28px;
+        font-family: "Fraunces", serif; font-weight: 600; font-size: clamp(22px, 3vw, 28px);
+        line-height: 1.35; margin: 0 0 28px;
       }
-
-      .options {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        margin-bottom: 24px;
-      }
+      .options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
       .option {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        background: var(--card);
-        border: 1px solid var(--line);
-        border-radius: var(--radius-sm);
-        padding: 14px 16px;
-        cursor: pointer;
-        text-align: left;
-        font-family: "Inter", sans-serif;
-        font-size: 15px;
-        color: var(--ink);
-        width: 100%;
-        transition:
-          border-color 120ms ease,
-          background 120ms ease;
+        display: flex; align-items: center; gap: 14px; background: var(--card);
+        border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 14px 16px;
+        cursor: pointer; text-align: left; font-family: "Inter", sans-serif; font-size: 15px;
+        color: var(--ink); width: 100%; transition: border-color 120ms ease, background 120ms ease;
       }
-      .option:hover:not(:disabled) {
-        border-color: var(--ink-blue-dim);
-      }
-      .option:focus-visible {
-        outline: none;
-        box-shadow: 0 0 0 3px rgba(31, 58, 92, 0.2);
-      }
-      .option:disabled {
-        cursor: default;
-      }
+      .option:hover:not(:disabled) { border-color: var(--ink-blue-dim); }
+      .option:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(31, 58, 92, 0.2); }
+      .option:disabled { cursor: default; }
       .option .letter {
-        flex: 0 0 auto;
-        width: 28px;
-        height: 28px;
-        border-radius: 50%;
-        border: 1.5px solid var(--ink-soft);
-        color: var(--ink-soft);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: "JetBrains Mono", monospace;
-        font-size: 13px;
-        font-weight: 600;
-        transition: all 120ms ease;
+        flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%;
+        border: 1.5px solid var(--ink-soft); color: var(--ink-soft); display: flex;
+        align-items: center; justify-content: center; font-family: "JetBrains Mono", monospace;
+        font-size: 13px; font-weight: 600; transition: all 120ms ease;
       }
-      .option.selected {
-        border-color: var(--ink-blue);
-        background: #efebdc;
-      }
-      .option.selected .letter {
-        background: var(--ink-blue);
-        border-color: var(--ink-blue);
-        color: #f5f2e9;
-      }
-      /* Feedback states (shown after answering) */
-      .option.reveal-correct {
-        border-color: var(--gold);
-        background: var(--gold-tint);
-        pointer-events: none;
-      }
-      .option.reveal-correct .letter {
-        background: var(--gold);
-        border-color: var(--gold);
-        color: #fff;
-      }
-      .option.reveal-wrong {
-        border-color: var(--pen-red);
-        background: var(--pen-red-tint);
-        pointer-events: none;
-      }
-      .option.reveal-wrong .letter {
-        background: var(--pen-red);
-        border-color: var(--pen-red);
-        color: #fff;
-      }
-      .option.reveal-neutral {
-        opacity: 0.5;
-        pointer-events: none;
-      }
+      .option.selected { border-color: var(--ink-blue); background: #efebdc; }
+      .option.selected .letter { background: var(--ink-blue); border-color: var(--ink-blue); color: #f5f2e9; }
+      .option.reveal-correct { border-color: var(--gold); background: var(--gold-tint); pointer-events: none; }
+      .option.reveal-correct .letter { background: var(--gold); border-color: var(--gold); color: #fff; }
+      .option.reveal-wrong { border-color: var(--pen-red); background: var(--pen-red-tint); pointer-events: none; }
+      .option.reveal-wrong .letter { background: var(--pen-red); border-color: var(--pen-red); color: #fff; }
+      .option.reveal-neutral { opacity: 0.5; pointer-events: none; }
 
       /* ---------- Hint / Explanation panels ---------- */
-      .info-row {
-        display: flex;
-        gap: 8px;
-        margin-bottom: 20px;
-        flex-wrap: wrap;
-      }
+      .info-row { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
       .btn-info {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 11px;
-        font-weight: 600;
-        letter-spacing: 0.05em;
-        text-transform: uppercase;
-        background: transparent;
-        border: 1px solid var(--line);
-        border-radius: var(--radius-sm);
-        padding: 6px 12px;
-        cursor: pointer;
-        color: var(--ink-soft);
-        transition:
-          border-color 120ms ease,
-          color 120ms ease,
-          background 120ms ease;
+        font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 600;
+        letter-spacing: 0.05em; text-transform: uppercase; background: transparent;
+        border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 6px 12px;
+        cursor: pointer; color: var(--ink-soft);
+        transition: border-color 120ms ease, color 120ms ease, background 120ms ease;
       }
-      .btn-info:hover {
-        border-color: var(--ink-blue);
-        color: var(--ink-blue);
-      }
-      .btn-info.active {
-        background: var(--gold-tint);
-        border-color: var(--gold);
-        color: var(--gold);
-      }
-      .btn-info.explain-btn.active {
-        background: #e0ecf4;
-        border-color: var(--ink-blue);
-        color: var(--ink-blue);
-      }
-
+      .btn-info:hover { border-color: var(--ink-blue); color: var(--ink-blue); }
+      .btn-info.active { background: var(--gold-tint); border-color: var(--gold); color: var(--gold); }
+      .btn-info.explain-btn.active { background: #e0ecf4; border-color: var(--ink-blue); color: var(--ink-blue); }
       .info-panel {
-        display: none;
-        padding: 14px 16px;
-        border-radius: var(--radius-sm);
-        font-size: 14px;
-        line-height: 1.65;
-        margin-bottom: 20px;
-        animation: rise 240ms ease both;
+        display: none; padding: 14px 16px; border-radius: var(--radius-sm);
+        font-size: 14px; line-height: 1.65; margin-bottom: 20px; animation: rise 240ms ease both;
       }
-      .info-panel.show {
-        display: block;
-      }
-      .info-panel.hint-panel {
-        background: var(--gold-tint);
-        border-left: 3px solid var(--gold);
-        color: var(--ink);
-      }
-      .info-panel.explain-panel {
-        background: #e0ecf4;
-        border-left: 3px solid var(--ink-blue);
-        color: var(--ink);
-      }
+      .info-panel.show { display: block; }
+      .info-panel.hint-panel { background: var(--gold-tint); border-left: 3px solid var(--gold); color: var(--ink); }
+      .info-panel.explain-panel { background: #e0ecf4; border-left: 3px solid var(--ink-blue); color: var(--ink); }
       .info-panel .panel-label {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 10px;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        margin-bottom: 6px;
-        display: block;
+        font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.08em;
+        text-transform: uppercase; margin-bottom: 6px; display: block;
       }
-      .hint-panel .panel-label {
-        color: var(--gold);
-      }
-      .explain-panel .panel-label {
-        color: var(--ink-blue);
-      }
+      .hint-panel .panel-label { color: var(--gold); }
+      .explain-panel .panel-label { color: var(--ink-blue); }
 
-      .quiz-nav {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-      .quiz-nav-right {
-        display: flex;
-        gap: 10px;
-      }
+      .quiz-nav { display: flex; justify-content: space-between; align-items: center; }
+      .quiz-nav-right { display: flex; gap: 10px; }
 
       /* ---------- Results view ---------- */
-      .results-head {
-        display: flex;
-        align-items: center;
-        gap: 28px;
-        margin-bottom: 40px;
-        flex-wrap: wrap;
-      }
+      .results-head { display: flex; align-items: center; gap: 28px; margin-bottom: 40px; flex-wrap: wrap; }
       .stamp {
-        flex: 0 0 auto;
-        width: 132px;
-        height: 132px;
-        border-radius: 50%;
-        border: 3px double var(--gold);
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        transform: rotate(-7deg);
-        font-family: "Fraunces", serif;
-        color: var(--gold);
-        filter: url(#roughPaper);
+        flex: 0 0 auto; width: 132px; height: 132px; border-radius: 50%;
+        border: 3px double var(--gold); display: flex; flex-direction: column;
+        align-items: center; justify-content: center; transform: rotate(-7deg);
+        font-family: "Fraunces", serif; color: var(--gold); filter: url(#roughPaper);
         animation: stampdown 480ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
       }
-      .stamp.fail {
-        border-color: var(--pen-red);
-        color: var(--pen-red);
-      }
+      .stamp.fail { border-color: var(--pen-red); color: var(--pen-red); }
       @keyframes stampdown {
-        0% {
-          transform: rotate(-7deg) scale(1.5);
-          opacity: 0;
-        }
-        70% {
-          opacity: 1;
-        }
-        100% {
-          transform: rotate(-7deg) scale(1);
-          opacity: 1;
-        }
+        0% { transform: rotate(-7deg) scale(1.5); opacity: 0; }
+        70% { opacity: 1; }
+        100% { transform: rotate(-7deg) scale(1); opacity: 1; }
       }
-      @media (prefers-reduced-motion: reduce) {
-        .stamp {
-          animation: none;
-        }
-      }
-      .stamp .score-frac {
-        font-size: 26px;
-        font-weight: 700;
-        line-height: 1;
-      }
-      .stamp .score-pct {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 12px;
-        margin-top: 4px;
-        letter-spacing: 0.03em;
-      }
-      .stamp .score-word {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 10px;
-        text-transform: uppercase;
-        letter-spacing: 0.12em;
-        margin-top: 2px;
-      }
+      @media (prefers-reduced-motion: reduce) { .stamp { animation: none; } }
+      .stamp .score-frac { font-size: 26px; font-weight: 700; line-height: 1; }
+      .stamp .score-pct { font-family: "JetBrains Mono", monospace; font-size: 12px; margin-top: 4px; letter-spacing: 0.03em; }
+      .stamp .score-word { font-family: "JetBrains Mono", monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; margin-top: 2px; }
+      .results-summary h2 { font-family: "Fraunces", serif; font-weight: 600; font-size: 24px; margin: 0 0 8px; }
+      .results-summary p { margin: 0; color: var(--ink-soft); font-size: 14px; line-height: 1.6; }
 
-      .results-summary h2 {
-        font-family: "Fraunces", serif;
-        font-weight: 600;
-        font-size: 24px;
-        margin: 0 0 8px;
-      }
-      .results-summary p {
-        margin: 0;
-        color: var(--ink-soft);
-        font-size: 14px;
-        line-height: 1.6;
-      }
-
-      .review-list {
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
-        margin-bottom: 32px;
-      }
-      .review-item {
-        padding: 18px 0;
-        border-bottom: 1px solid var(--line);
-      }
-      .review-item:first-child {
-        border-top: 1px solid var(--line);
-      }
-      .review-item-head {
-        display: flex;
-        gap: 10px;
-        align-items: flex-start;
-      }
+      .review-list { display: flex; flex-direction: column; gap: 2px; margin-bottom: 32px; }
+      .review-item { padding: 18px 0; border-bottom: 1px solid var(--line); }
+      .review-item:first-child { border-top: 1px solid var(--line); }
+      .review-item-head { display: flex; gap: 10px; align-items: flex-start; }
       .mark {
-        flex: 0 0 auto;
-        width: 20px;
-        height: 20px;
-        margin-top: 2px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: "JetBrains Mono", monospace;
-        font-size: 14px;
-        font-weight: 700;
+        flex: 0 0 auto; width: 20px; height: 20px; margin-top: 2px; display: flex;
+        align-items: center; justify-content: center; font-family: "JetBrains Mono", monospace;
+        font-size: 14px; font-weight: 700;
       }
-      .mark.correct {
-        color: var(--gold);
-      }
-      .mark.wrong {
-        color: var(--pen-red);
-      }
-      .review-q {
-        font-size: 15px;
-        line-height: 1.5;
-      }
-      .review-q .qnum {
-        color: var(--ink-soft);
-        font-family: "JetBrains Mono", monospace;
-        font-size: 12px;
-        margin-right: 6px;
-      }
-      .review-answers {
-        margin: 8px 0 0 30px;
-        font-size: 13px;
-        line-height: 1.8;
-      }
-      .review-answers .your-answer.wrong {
-        color: var(--pen-red);
-        text-decoration: line-through;
-        text-decoration-color: rgba(162, 59, 46, 0.5);
-      }
-      .review-answers .your-answer.correct {
-        color: var(--gold);
-      }
-      .review-answers .correct-answer {
-        color: var(--gold);
-      }
+      .mark.correct { color: var(--gold); }
+      .mark.wrong { color: var(--pen-red); }
+      .review-q { font-size: 15px; line-height: 1.5; }
+      .review-q .qnum { color: var(--ink-soft); font-family: "JetBrains Mono", monospace; font-size: 12px; margin-right: 6px; }
+      .review-answers { margin: 8px 0 0 30px; font-size: 13px; line-height: 1.8; }
+      .review-answers .your-answer.wrong { color: var(--pen-red); text-decoration: line-through; text-decoration-color: rgba(162, 59, 46, 0.5); }
+      .review-answers .your-answer.correct { color: var(--gold); }
+      .review-answers .correct-answer { color: var(--gold); }
       .review-answers .rlabel {
-        color: var(--ink-soft);
-        font-family: "JetBrains Mono", monospace;
-        font-size: 11px;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-        margin-right: 6px;
+        color: var(--ink-soft); font-family: "JetBrains Mono", monospace; font-size: 11px;
+        text-transform: uppercase; letter-spacing: 0.04em; margin-right: 6px;
       }
       .review-explanation {
-        margin: 8px 0 0 30px;
-        padding: 10px 13px;
-        background: #e0ecf4;
-        border-left: 3px solid var(--ink-blue);
-        border-radius: 2px;
-        font-size: 13px;
-        line-height: 1.65;
-        color: var(--ink);
+        margin: 8px 0 0 30px; padding: 10px 13px; background: #e0ecf4;
+        border-left: 3px solid var(--ink-blue); border-radius: 2px; font-size: 13px;
+        line-height: 1.65; color: var(--ink);
       }
       .review-explanation .panel-label {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 10px;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--ink-blue);
-        display: block;
-        margin-bottom: 4px;
+        font-family: "JetBrains Mono", monospace; font-size: 10px; letter-spacing: 0.08em;
+        text-transform: uppercase; color: var(--ink-blue); display: block; margin-bottom: 4px;
       }
     </style>
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute">
       <filter id="roughPaper">
-        <feTurbulence
-          type="fractalNoise"
-          baseFrequency="0.012"
-          numOctaves="2"
-          seed="7"
-          result="noise"
-        />
+        <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="7" result="noise" />
         <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" />
       </filter>
     </svg>
@@ -924,50 +354,28 @@
     <div id="app">
       <header class="site-header">
         <div class="logotype">INKWELL<span class="dot">.</span></div>
-        <div class="header-meta" id="header-meta">
-          paste &middot; answer &middot; grade
-        </div>
+        <div class="header-meta" id="header-meta">paste &middot; answer &middot; grade</div>
       </header>
 
       <!-- ===================== PASTE VIEW ===================== -->
       <section class="view active" id="view-paste">
         <p class="eyebrow">Quiz builder</p>
-        <h1 class="display">
-          Paste a quiz.<br />Answer it. Get <em>graded.</em>
-        </h1>
+        <h1 class="display">Paste a quiz.<br />Answer it. Get <em>graded.</em></h1>
         <p class="lede">
           Drop in a JSON list of questions and Inkwell turns it into a proper
           test, one question at a time, with a marked-up result at the end.
         </p>
 
-        <!-- COURSE CARDS -->
+        <!-- COURSE CARDS (rendered from the COURSES list in the script) -->
         <div class="courses-section">
           <p class="courses-section-label">Loaded courses</p>
-          <div class="course-card">
-            <div class="course-card-info">
-              <div class="course-badge">
-                <span class="code">EDU 201</span>
-                <span class="uni">TASUED</span>
-              </div>
-              <div class="course-title">Curriculum Studies</div>
-              <div class="course-meta">
-                <span id="edu201-count">— questions</span>
-                <span class="sep">·</span>
-                <span>Hints &amp; explanations included</span>
-              </div>
-            </div>
-            <button class="btn btn-primary" id="btn-start-edu201" type="button">
-              Start course
-            </button>
-          </div>
+          <div class="course-list" id="course-list"></div>
         </div>
 
         <div class="paste-card">
           <div class="paste-card-head">
             <span class="field-label">QUIZ.JSON</span>
-            <button class="try-example" id="btn-example" type="button">
-              use example
-            </button>
+            <button class="try-example" id="btn-example" type="button">use example</button>
           </div>
           <textarea
             id="json-input"
@@ -982,12 +390,8 @@
           ></textarea>
           <div class="error-box" id="error-box"></div>
           <div class="paste-actions">
-            <button class="btn btn-primary" id="btn-load" type="button">
-              Start quiz
-            </button>
-            <button class="btn btn-ghost" id="btn-clear" type="button">
-              Clear
-            </button>
+            <button class="btn btn-primary" id="btn-load" type="button">Start quiz</button>
+            <button class="btn btn-ghost" id="btn-clear" type="button">Clear</button>
           </div>
         </div>
 
@@ -1002,36 +406,20 @@
 
       <!-- ===================== CHUNK SELECTOR VIEW ===================== -->
       <section class="view" id="view-chunk">
-        <button class="chunk-back" id="btn-chunk-back" type="button">
-          ← Back
-        </button>
-        <p class="chunk-eyebrow" id="chunk-eyebrow">EDU 201 · TASUED</p>
-        <h1 class="chunk-heading">
-          How many questions<br />do you want to <em>tackle?</em>
-        </h1>
-        <p class="chunk-sub" id="chunk-sub">
-          Pick a set size — questions are shuffled each time.
-        </p>
-        <div class="chunk-grid" id="chunk-grid">
-          <!-- tiles injected by JS -->
-        </div>
+        <button class="chunk-back" id="btn-chunk-back" type="button">← Back</button>
+        <p class="chunk-eyebrow" id="chunk-eyebrow"></p>
+        <h1 class="chunk-heading">How many questions<br />do you want to <em>tackle?</em></h1>
+        <p class="chunk-sub" id="chunk-sub">Pick a set size — questions are shuffled each time.</p>
+        <div class="chunk-grid" id="chunk-grid"></div>
         <p class="chunk-note" id="chunk-note"></p>
       </section>
 
       <!-- ===================== QUIZ VIEW ===================== -->
       <section class="view" id="view-quiz">
         <div class="quiz-header-row">
-          <span
-            class="quiz-course-pill"
-            id="quiz-course-pill"
-            style="display: none"
-          ></span>
+          <span class="quiz-course-pill" id="quiz-course-pill" style="display: none"></span>
           <span class="quiz-section-label" id="quiz-section-label"></span>
-          <span
-            class="difficulty-pip"
-            id="difficulty-pip"
-            style="display: none"
-          ></span>
+          <span class="difficulty-pip" id="difficulty-pip" style="display: none"></span>
         </div>
         <div class="ruler" id="ruler"></div>
         <div class="quiz-meta">
@@ -1041,19 +429,9 @@
         <h2 class="question-text" id="question-text"></h2>
         <div class="options" id="options"></div>
 
-        <!-- Hint / Explanation row (only shown if data exists) -->
         <div class="info-row" id="info-row" style="display: none">
-          <button class="btn-info hint-btn" id="btn-hint" type="button">
-            💡 Hint
-          </button>
-          <button
-            class="btn-info explain-btn"
-            id="btn-explain"
-            type="button"
-            style="display: none"
-          >
-            📖 Explanation
-          </button>
+          <button class="btn-info hint-btn" id="btn-hint" type="button">💡 Hint</button>
+          <button class="btn-info explain-btn" id="btn-explain" type="button" style="display: none">📖 Explanation</button>
         </div>
         <div class="info-panel hint-panel" id="hint-panel">
           <span class="panel-label">Hint</span>
@@ -1065,18 +443,9 @@
         </div>
 
         <div class="quiz-nav">
-          <button class="btn btn-ghost" id="btn-prev" type="button">
-            Back
-          </button>
+          <button class="btn btn-ghost" id="btn-prev" type="button">Back</button>
           <div class="quiz-nav-right">
-            <button
-              class="btn btn-primary"
-              id="btn-next"
-              type="button"
-              disabled
-            >
-              Next
-            </button>
+            <button class="btn btn-primary" id="btn-next" type="button" disabled>Next</button>
           </div>
         </div>
       </section>
@@ -1091,17 +460,11 @@
           </div>
           <div class="results-summary">
             <h2 id="results-title">Marked and returned</h2>
-            <p id="results-sub">
-              Here's how each answer was scored, question by question.
-            </p>
+            <p id="results-sub">Here's how each answer was scored, question by question.</p>
           </div>
         </div>
-
         <div class="review-list" id="review-list"></div>
-
-        <button class="btn btn-primary" id="btn-restart" type="button">
-          Try another quiz
-        </button>
+        <button class="btn btn-primary" id="btn-restart" type="button">Try another quiz</button>
       </section>
     </div>
 
@@ -1110,25 +473,64 @@
         "use strict";
 
         /* =====================================================================
-     EDU 201 data — loaded inline from TASUED_EDU201_questions.json
-     The JSON uses `correct` as the matching text string, not an index.
-     We normalise it to the index-based format the engine expects.
-  ===================================================================== */
-        var EDU201_RAW = null; // filled by fetch below
-        var EDU201_QUIZ = null;
+           COURSES — to add another course later, add one entry here and drop
+           its JSON file next to index.html. Nothing else needs to change.
+           `title` is only a fallback: if the JSON questions carry a
+           `course_title` field, that is used instead.
+        ===================================================================== */
+        var COURSES = [
+          {
+            id: "edu201",
+            code: "EDU 201",
+            university: "TASUED",
+            title: "Curriculum Studies",
+            file: "TASUED_EDU201_questions.json",
+          },
+          {
+            id: "gns211",
+            code: "GNS 211",
+            university: "TASUED",
+            title: "GNS 211",
+            file: "TASUED_GNS211_questions.json",
+          },
+          {
+            id: "ent211",
+            code: "ENT 211",
+            university: "TASUED",
+            title: "ENT 211",
+            file: "TASUED_ENT211_questions.json",
+          },
+        ];
 
-        function normaliseEdu201(raw) {
+        /* Turn a course JSON file into the index-based format the engine uses.
+           Handles both `correct` (matching text) and numeric `answer`. */
+        function normaliseCourse(raw) {
+          if (!Array.isArray(raw)) return [];
           return raw
             .filter(function (q) {
-              return !q.is_disabled;
+              return (
+                q &&
+                !q.is_disabled &&
+                typeof q.question === "string" &&
+                Array.isArray(q.options) &&
+                q.options.length >= 2
+              );
             })
             .map(function (q) {
-              var correctIdx = q.options.indexOf(q.correct);
-              if (correctIdx === -1) correctIdx = 0; // fallback
+              var idx = -1;
+              if (q.correct !== undefined) idx = q.options.indexOf(q.correct);
+              if (
+                idx === -1 &&
+                Number.isInteger(q.answer) &&
+                q.answer >= 0 &&
+                q.answer < q.options.length
+              )
+                idx = q.answer;
+              if (idx === -1) idx = 0; // fallback
               return {
                 question: q.question,
                 options: q.options,
-                answer: correctIdx, // numeric index
+                answer: idx,
                 hint: q.hint || null,
                 reason: q.reason || null,
                 section: q.section || null,
@@ -1139,31 +541,11 @@
             });
         }
 
-        /* Fetch the JSON file sitting next to index.html */
-        fetch("TASUED_EDU201_questions.json")
-          .then(function (r) {
-            return r.json();
-          })
-          .then(function (data) {
-            EDU201_RAW = data;
-            EDU201_QUIZ = normaliseEdu201(data);
-            var countEl = document.getElementById("edu201-count");
-            if (countEl)
-              countEl.textContent = EDU201_QUIZ.length + " questions";
-          })
-          .catch(function (err) {
-            console.warn("Could not load EDU201 questions:", err);
-          });
-
         /* =====================================================================
-     Example quiz (index-based, original format)
-  ===================================================================== */
+           Example quiz (index-based, original format)
+        ===================================================================== */
         var EXAMPLE = [
-          {
-            question: "What is 2 + 2?",
-            options: ["3", "4", "5", "6"],
-            answer: 1,
-          },
+          { question: "What is 2 + 2?", options: ["3", "4", "5", "6"], answer: 1 },
           {
             question: "What is the capital of France?",
             options: ["London", "Paris", "Berlin", "Madrid"],
@@ -1177,39 +559,34 @@
         ];
 
         /* =====================================================================
-     DOM refs
-  ===================================================================== */
+           DOM refs
+        ===================================================================== */
         var els = {
           input: document.getElementById("json-input"),
           errorBox: document.getElementById("error-box"),
           btnLoad: document.getElementById("btn-load"),
           btnClear: document.getElementById("btn-clear"),
           btnExample: document.getElementById("btn-example"),
-          btnStartEdu201: document.getElementById("btn-start-edu201"),
+          courseList: document.getElementById("course-list"),
           views: {
             paste: document.getElementById("view-paste"),
             chunk: document.getElementById("view-chunk"),
             quiz: document.getElementById("view-quiz"),
             results: document.getElementById("view-results"),
           },
-          // chunk selector
           chunkBack: document.getElementById("btn-chunk-back"),
           chunkEyebrow: document.getElementById("chunk-eyebrow"),
           chunkSub: document.getElementById("chunk-sub"),
           chunkGrid: document.getElementById("chunk-grid"),
           chunkNote: document.getElementById("chunk-note"),
-          // quiz header
           quizCoursePill: document.getElementById("quiz-course-pill"),
           quizSectionLabel: document.getElementById("quiz-section-label"),
           difficultyPip: document.getElementById("difficulty-pip"),
-          // ruler / meta
           ruler: document.getElementById("ruler"),
           quizProgress: document.getElementById("quiz-progress"),
           quizAnsweredCount: document.getElementById("quiz-answered-count"),
-          // question
           questionText: document.getElementById("question-text"),
           options: document.getElementById("options"),
-          // hint / explain
           infoRow: document.getElementById("info-row"),
           btnHint: document.getElementById("btn-hint"),
           btnExplain: document.getElementById("btn-explain"),
@@ -1217,10 +594,8 @@
           hintText: document.getElementById("hint-text"),
           explainPanel: document.getElementById("explain-panel"),
           explainText: document.getElementById("explain-text"),
-          // nav
           btnPrev: document.getElementById("btn-prev"),
           btnNext: document.getElementById("btn-next"),
-          // results
           stamp: document.getElementById("stamp"),
           scoreFrac: document.getElementById("score-frac"),
           scorePct: document.getElementById("score-pct"),
@@ -1238,13 +613,92 @@
           quiz: [],
           current: 0,
           answers: [],
-          revealed: [], // true once user picks an answer on this question
-          chunkSource: null, // the full normalised array waiting for a chunk pick
+          revealed: [],
+          chunkSource: null,
         };
 
         /* =====================================================================
-     Errors
-  ===================================================================== */
+           Course cards: render + load each course's JSON
+        ===================================================================== */
+        function renderCourseCards() {
+          els.courseList.innerHTML = "";
+          COURSES.forEach(function (c) {
+            c.quiz = null;
+            var card = document.createElement("div");
+            card.className = "course-card";
+            card.innerHTML =
+              '<div class="course-card-info">' +
+              '<div class="course-badge"><span class="code"></span><span class="uni"></span></div>' +
+              '<div class="course-title"></div>' +
+              '<div class="course-meta"><span class="count">— questions</span>' +
+              '<span class="sep">·</span><span class="extras">Hints &amp; explanations included</span></div>' +
+              "</div>" +
+              '<button class="btn btn-primary" type="button">Start course</button>';
+            card.querySelector(".code").textContent = c.code;
+            card.querySelector(".uni").textContent = c.university;
+            card.querySelector(".course-title").textContent = c.title;
+            c.countEl = card.querySelector(".count");
+            c.titleEl = card.querySelector(".course-title");
+            c.btn = card.querySelector("button");
+            c.btn.addEventListener("click", function () {
+              startCourse(c);
+            });
+            els.courseList.appendChild(card);
+          });
+        }
+
+        function loadCourse(c) {
+          fetch(c.file)
+            .then(function (r) {
+              if (!r.ok) throw new Error("HTTP " + r.status);
+              return r.json();
+            })
+            .then(function (data) {
+              c.quiz = normaliseCourse(data);
+              if (c.quiz.length === 0) throw new Error("no valid questions");
+              c.countEl.textContent = c.quiz.length + " questions";
+              // Prefer a real title from the data if present
+              var withTitle = Array.isArray(data)
+                ? data.filter(function (q) {
+                    return q && q.course_title;
+                  })[0]
+                : null;
+              if (withTitle) c.titleEl.textContent = withTitle.course_title;
+              // Prefer university from data too
+              var withUni = Array.isArray(data)
+                ? data.filter(function (q) {
+                    return q && q.university;
+                  })[0]
+                : null;
+              if (withUni) c.university = withUni.university;
+            })
+            .catch(function (err) {
+              console.warn("Could not load " + c.file + ":", err);
+              c.countEl.textContent = "couldn't load " + c.file;
+              c.countEl.classList.add("load-failed");
+            });
+        }
+
+        function startCourse(c) {
+          if (!c.quiz) {
+            alert(
+              c.code +
+                " questions aren't loaded yet — wait a moment, or check that " +
+                c.file +
+                " sits next to index.html.",
+            );
+            return;
+          }
+          openChunkSelector(
+            c.quiz,
+            c.code + " · " + c.university,
+            "Pick a set size — questions are shuffled each time.",
+          );
+        }
+
+        /* =====================================================================
+           Errors
+        ===================================================================== */
         function showError(msg) {
           els.errorBox.textContent = msg;
           els.errorBox.classList.add("show");
@@ -1255,120 +709,63 @@
         }
 
         /* =====================================================================
-     Validation (index-based classic format)
-  ===================================================================== */
+           Validation (pasted JSON)
+        ===================================================================== */
         function validateQuiz(raw) {
           var data;
           try {
             data = JSON.parse(raw);
           } catch (e) {
-            return {
-              ok: false,
-              error:
-                "That's not valid JSON — check for a missing comma, quote, or bracket.",
-            };
+            return { ok: false, error: "That's not valid JSON — check for a missing comma, quote, or bracket." };
           }
           if (!Array.isArray(data))
-            return {
-              ok: false,
-              error:
-                "Expected a list of questions in square brackets, e.g. [ {...}, {...} ].",
-            };
+            return { ok: false, error: "Expected a list of questions in square brackets, e.g. [ {...}, {...} ]." };
           if (data.length === 0)
-            return {
-              ok: false,
-              error: "The list is empty — add at least one question.",
-            };
+            return { ok: false, error: "The list is empty — add at least one question." };
           for (var i = 0; i < data.length; i++) {
             var q = data[i];
             var n = i + 1;
             if (typeof q !== "object" || q === null || Array.isArray(q))
-              return {
-                ok: false,
-                error:
-                  "Question " +
-                  n +
-                  " should be an object with question, options, and answer.",
-              };
+              return { ok: false, error: "Question " + n + " should be an object with question, options, and answer." };
             if (typeof q.question !== "string" || q.question.trim() === "")
-              return {
-                ok: false,
-                error: "Question " + n + ' is missing a "question" string.',
-              };
+              return { ok: false, error: "Question " + n + ' is missing a "question" string.' };
             if (!Array.isArray(q.options) || q.options.length < 2)
-              return {
-                ok: false,
-                error:
-                  "Question " +
-                  n +
-                  ' needs an "options" array with at least two choices.',
-              };
+              return { ok: false, error: "Question " + n + ' needs an "options" array with at least two choices.' };
             for (var j = 0; j < q.options.length; j++) {
               if (typeof q.options[j] !== "string")
-                return {
-                  ok: false,
-                  error:
-                    "Question " +
-                    n +
-                    ", option " +
-                    (j + 1) +
-                    " should be text.",
-                };
+                return { ok: false, error: "Question " + n + ", option " + (j + 1) + " should be text." };
             }
-            /* Support both index-based `answer` and text-based `correct` */
             if (q.correct !== undefined) {
               var ci = q.options.indexOf(q.correct);
               if (ci === -1)
-                return {
-                  ok: false,
-                  error:
-                    "Question " +
-                    n +
-                    "'s \"correct\" value doesn't match any option.",
-                };
+                return { ok: false, error: "Question " + n + "'s \"correct\" value doesn't match any option." };
               q.answer = ci;
             }
             if (typeof q.answer !== "number" || !Number.isInteger(q.answer))
-              return {
-                ok: false,
-                error:
-                  "Question " +
-                  n +
-                  ' is missing a numeric "answer" (index of the correct option).',
-              };
+              return { ok: false, error: "Question " + n + ' is missing a numeric "answer" (index of the correct option).' };
             if (q.answer < 0 || q.answer >= q.options.length)
-              return {
-                ok: false,
-                error:
-                  "Question " +
-                  n +
-                  '\'s "answer" is ' +
-                  q.answer +
-                  ", but there's no option at that index.",
-              };
+              return { ok: false, error: "Question " + n + '\'s "answer" is ' + q.answer + ", but there's no option at that index." };
           }
           return { ok: true, data: data };
         }
 
         /* =====================================================================
-     View switching
-  ===================================================================== */
+           View switching
+        ===================================================================== */
         function setView(name) {
           Object.keys(els.views).forEach(function (k) {
             els.views[k].classList.toggle("active", k === name);
           });
-          if (name === "paste")
-            els.headerMeta.textContent = "paste · answer · grade";
+          if (name === "paste") els.headerMeta.textContent = "paste · answer · grade";
           if (name === "chunk") els.headerMeta.textContent = "select questions";
           if (name === "quiz") els.headerMeta.textContent = "in progress";
           if (name === "results") els.headerMeta.textContent = "graded";
         }
 
         /* =====================================================================
-     Start quiz
-  ===================================================================== */
+           Start quiz
+        ===================================================================== */
         function shuffleOptions(q) {
-          // Build an array of indices and shuffle it
           var indices = q.options.map(function (_, i) {
             return i;
           });
@@ -1382,14 +779,10 @@
             return q.options[i];
           });
           var newAnswer = indices.indexOf(q.answer);
-          return Object.assign({}, q, {
-            options: newOptions,
-            answer: newAnswer,
-          });
+          return Object.assign({}, q, { options: newOptions, answer: newAnswer });
         }
 
         function startQuiz(data) {
-          // Shuffle options on every question
           state.quiz = data.map(shuffleOptions);
           state.current = 0;
           state.answers = new Array(data.length).fill(null);
@@ -1400,8 +793,8 @@
         }
 
         /* =====================================================================
-     Ruler
-  ===================================================================== */
+           Ruler
+        ===================================================================== */
         function buildRuler() {
           els.ruler.innerHTML = "";
           state.quiz.forEach(function (_, i) {
@@ -1417,38 +810,28 @@
           var ticks = els.ruler.children;
           for (var i = 0; i < ticks.length; i++) {
             ticks[i].classList.toggle("current", i === state.current);
-            ticks[i].classList.toggle(
-              "answered",
-              state.answers[i] !== null && i !== state.current,
-            );
+            ticks[i].classList.toggle("answered", state.answers[i] !== null && i !== state.current);
           }
           var answeredCount = state.answers.filter(function (a) {
             return a !== null;
           }).length;
-          els.quizAnsweredCount.textContent =
-            answeredCount + " of " + state.quiz.length + " answered";
+          els.quizAnsweredCount.textContent = answeredCount + " of " + state.quiz.length + " answered";
         }
 
         /* =====================================================================
-     Render question
-  ===================================================================== */
+           Render question
+        ===================================================================== */
         function renderQuestion() {
           var q = state.quiz[state.current];
           var rev = state.revealed[state.current];
 
-          /* Course / section / difficulty header */
           if (q.course) {
-            els.quizCoursePill.textContent =
-              q.course + (q.university ? " · " + q.university : "");
+            els.quizCoursePill.textContent = q.course + (q.university ? " · " + q.university : "");
             els.quizCoursePill.style.display = "";
           } else {
             els.quizCoursePill.style.display = "none";
           }
-          if (q.section) {
-            els.quizSectionLabel.textContent = q.section;
-          } else {
-            els.quizSectionLabel.textContent = "";
-          }
+          els.quizSectionLabel.textContent = q.section || "";
           if (q.difficulty) {
             els.difficultyPip.textContent = q.difficulty;
             els.difficultyPip.className = "difficulty-pip " + q.difficulty;
@@ -1457,8 +840,7 @@
             els.difficultyPip.style.display = "none";
           }
 
-          els.quizProgress.textContent =
-            "Question " + (state.current + 1) + " of " + state.quiz.length;
+          els.quizProgress.textContent = "Question " + (state.current + 1) + " of " + state.quiz.length;
           els.questionText.textContent = q.question;
           els.options.innerHTML = "";
 
@@ -1468,18 +850,12 @@
             btn.className = "option";
 
             if (rev) {
-              /* Show correct / wrong / neutral */
               btn.disabled = true;
-              if (idx === q.answer) {
-                btn.classList.add("reveal-correct");
-              } else if (idx === state.answers[state.current]) {
-                btn.classList.add("reveal-wrong");
-              } else {
-                btn.classList.add("reveal-neutral");
-              }
+              if (idx === q.answer) btn.classList.add("reveal-correct");
+              else if (idx === state.answers[state.current]) btn.classList.add("reveal-wrong");
+              else btn.classList.add("reveal-neutral");
             } else {
-              if (state.answers[state.current] === idx)
-                btn.classList.add("selected");
+              if (state.answers[state.current] === idx) btn.classList.add("selected");
               btn.addEventListener("click", function () {
                 state.answers[state.current] = idx;
                 state.revealed[state.current] = true;
@@ -1489,46 +865,33 @@
             }
 
             btn.innerHTML =
-              '<span class="letter">' +
-              (LETTERS[idx] || idx + 1) +
-              '</span><span class="opt-text"></span>';
+              '<span class="letter">' + (LETTERS[idx] || idx + 1) + '</span><span class="opt-text"></span>';
             btn.querySelector(".opt-text").textContent = optText;
             els.options.appendChild(btn);
           });
 
-          /* Hint / Explain buttons */
           var hasHint = !!q.hint;
-          var hasExplain = !!q.reason && rev; // explanation only visible after answering
-          var showRow = hasHint || hasExplain;
-
-          els.infoRow.style.display = showRow ? "" : "none";
+          var hasExplain = !!q.reason && rev;
+          els.infoRow.style.display = hasHint || hasExplain ? "" : "none";
           els.btnHint.style.display = hasHint ? "" : "none";
           els.btnExplain.style.display = hasExplain ? "" : "none";
 
-          /* Reset panels when question changes */
           hideHint();
           hideExplain();
 
-          if (hasExplain) {
-            els.explainText.textContent = q.reason;
-          }
-          if (hasHint) {
-            els.hintText.textContent = q.hint;
-          }
+          if (hasExplain) els.explainText.textContent = q.reason;
+          if (hasHint) els.hintText.textContent = q.hint;
 
-          /* Nav buttons */
           els.btnPrev.disabled = state.current === 0;
-          els.btnPrev.style.visibility =
-            state.current === 0 ? "hidden" : "visible";
+          els.btnPrev.style.visibility = state.current === 0 ? "hidden" : "visible";
           els.btnNext.disabled = state.answers[state.current] === null;
-          els.btnNext.textContent =
-            state.current === state.quiz.length - 1 ? "Submit quiz" : "Next";
+          els.btnNext.textContent = state.current === state.quiz.length - 1 ? "Submit quiz" : "Next";
           updateRuler();
         }
 
         /* =====================================================================
-     Hint / Explain toggles
-  ===================================================================== */
+           Hint / Explain toggles
+        ===================================================================== */
         function hideHint() {
           els.hintPanel.classList.remove("show");
           els.btnHint.classList.remove("active");
@@ -1557,8 +920,8 @@
         });
 
         /* =====================================================================
-     Navigation
-  ===================================================================== */
+           Navigation
+        ===================================================================== */
         function goNext() {
           if (state.current === state.quiz.length - 1) {
             submitQuiz();
@@ -1575,8 +938,8 @@
         }
 
         /* =====================================================================
-     Submit & results
-  ===================================================================== */
+           Submit & results
+        ===================================================================== */
         function submitQuiz() {
           var correct = 0;
           var results = state.quiz.map(function (q, i) {
@@ -1611,16 +974,13 @@
 
           if (pct === 100) {
             els.resultsTitle.textContent = "Full marks";
-            els.resultsSub.textContent =
-              "Every question, correct. Nothing to review.";
+            els.resultsSub.textContent = "Every question, correct. Nothing to review.";
           } else if (pass) {
             els.resultsTitle.textContent = "Marked and returned";
-            els.resultsSub.textContent =
-              "A solid pass — the misses are marked below.";
+            els.resultsSub.textContent = "A solid pass — the misses are marked below.";
           } else {
             els.resultsTitle.textContent = "Marked and returned";
-            els.resultsSub.textContent =
-              "Below the line this time. Here is what to revisit.";
+            els.resultsSub.textContent = "Below the line this time. Here is what to revisit.";
           }
 
           els.reviewList.innerHTML = "";
@@ -1628,51 +988,36 @@
             var item = document.createElement("div");
             item.className = "review-item";
 
-            var yourAnswerText =
-              r.userIdx === null ? "No answer given" : r.options[r.userIdx];
+            var yourAnswerText = r.userIdx === null ? "No answer given" : r.options[r.userIdx];
             var correctAnswerText = r.options[r.correctIdx];
 
             var answersHtml = "";
             if (r.isCorrect) {
               answersHtml =
                 '<span class="rlabel">Answer</span><span class="your-answer correct">' +
-                escapeHtml(yourAnswerText) +
-                "</span>";
+                escapeHtml(yourAnswerText) + "</span>";
             } else {
               answersHtml =
                 '<span class="rlabel">Your answer</span><span class="your-answer wrong">' +
-                escapeHtml(yourAnswerText) +
-                "</span><br>" +
+                escapeHtml(yourAnswerText) + "</span><br>" +
                 '<span class="rlabel">Correct</span><span class="correct-answer">' +
-                escapeHtml(correctAnswerText) +
-                "</span>";
+                escapeHtml(correctAnswerText) + "</span>";
             }
 
             var explanationHtml = "";
             if (r.reason) {
               explanationHtml =
-                '<div class="review-explanation">' +
-                '<span class="panel-label">Explanation</span>' +
-                escapeHtml(r.reason) +
-                "</div>";
+                '<div class="review-explanation"><span class="panel-label">Explanation</span>' +
+                escapeHtml(r.reason) + "</div>";
             }
 
             item.innerHTML =
               '<div class="review-item-head">' +
-              '<span class="mark ' +
-              (r.isCorrect ? "correct" : "wrong") +
-              '">' +
-              (r.isCorrect ? "✓" : "✕") +
-              "</span>" +
-              '<div class="review-q"><span class="qnum">' +
-              (i + 1) +
-              "</span>" +
-              escapeHtml(r.question) +
-              "</div>" +
-              "</div>" +
-              '<div class="review-answers">' +
-              answersHtml +
-              "</div>" +
+              '<span class="mark ' + (r.isCorrect ? "correct" : "wrong") + '">' +
+              (r.isCorrect ? "✓" : "✕") + "</span>" +
+              '<div class="review-q"><span class="qnum">' + (i + 1) + "</span>" +
+              escapeHtml(r.question) + "</div></div>" +
+              '<div class="review-answers">' + answersHtml + "</div>" +
               explanationHtml;
 
             els.reviewList.appendChild(item);
@@ -1695,8 +1040,8 @@
         }
 
         /* =====================================================================
-     Chunk selector
-  ===================================================================== */
+           Chunk selector
+        ===================================================================== */
         var CHUNK_SIZES = [30, 50, 70, 100];
 
         function shuffle(arr) {
@@ -1715,10 +1060,8 @@
           var total = fullQuiz.length;
 
           els.chunkEyebrow.textContent = label || "";
-          els.chunkSub.textContent =
-            sublabel || "Pick a set size — questions are shuffled each time.";
+          els.chunkSub.textContent = sublabel || "Pick a set size — questions are shuffled each time.";
 
-          // Build tiles
           els.chunkGrid.innerHTML = "";
           var sizes = CHUNK_SIZES.filter(function (n) {
             return n < total;
@@ -1727,13 +1070,11 @@
           sizes.forEach(function (n) {
             var tile = makeTile(String(n), "questions", false);
             tile.addEventListener("click", function () {
-              var picked = shuffle(fullQuiz).slice(0, n);
-              startQuiz(picked);
+              startQuiz(shuffle(fullQuiz).slice(0, n));
             });
             els.chunkGrid.appendChild(tile);
           });
 
-          // "All" tile
           var allTile = makeTile("All", total + " qs", false);
           allTile.classList.add("tile-all");
           allTile.addEventListener("click", function () {
@@ -1750,33 +1091,14 @@
           btn.type = "button";
           btn.className = "chunk-tile" + (disabled ? " disabled" : "");
           btn.innerHTML =
-            '<div class="tile-num">' +
-            num +
-            "</div>" +
-            '<div class="tile-label">' +
-            label +
-            "</div>";
+            '<div class="tile-num">' + num + '</div><div class="tile-label">' + label + "</div>";
           if (disabled) btn.setAttribute("disabled", "");
           return btn;
         }
 
         /* =====================================================================
-     Event listeners
-  ===================================================================== */
-        els.btnStartEdu201.addEventListener("click", function () {
-          if (!EDU201_QUIZ) {
-            alert(
-              "EDU 201 questions are still loading — try again in a moment.",
-            );
-            return;
-          }
-          openChunkSelector(
-            EDU201_QUIZ,
-            "EDU 201 · TASUED",
-            "Pick a set size — questions are shuffled each time.",
-          );
-        });
-
+           Event listeners + init
+        ===================================================================== */
         els.chunkBack.addEventListener("click", function () {
           setView("paste");
         });
@@ -1785,9 +1107,7 @@
           clearError();
           var raw = els.input.value.trim();
           if (!raw) {
-            showError(
-              'Paste a quiz JSON first — or click "use example" to try one.',
-            );
+            showError('Paste a quiz JSON first — or click "use example" to try one.');
             return;
           }
           var result = validateQuiz(raw);
@@ -1795,13 +1115,8 @@
             showError(result.error);
             return;
           }
-          // If large enough, offer chunk selection; otherwise go straight in
           if (result.data.length > CHUNK_SIZES[0]) {
-            openChunkSelector(
-              result.data,
-              "Custom quiz",
-              "Pick how many questions to attempt.",
-            );
+            openChunkSelector(result.data, "Custom quiz", "Pick how many questions to attempt.");
           } else {
             startQuiz(result.data);
           }
@@ -1821,6 +1136,9 @@
         els.btnNext.addEventListener("click", goNext);
         els.btnPrev.addEventListener("click", goPrev);
         els.btnRestart.addEventListener("click", resetToPaste);
+
+        renderCourseCards();
+        COURSES.forEach(loadCourse);
       })();
     </script>
   </body>
