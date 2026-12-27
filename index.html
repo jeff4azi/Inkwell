@@ -1537,7 +1537,7 @@
           test, one question at a time, with a marked-up result at the end.
         </p>
 
-        <div class="courses-section">
+        <div class="courses-section" id="courses-section">
           <p class="courses-section-label">Loaded courses</p>
           <div class="course-list" id="course-list"></div>
         </div>
@@ -1807,29 +1807,7 @@
         "use strict";
 
         /* COURSES — add an entry here and drop its JSON next to index.html. */
-        var COURSES = [
-          {
-            id: "edu201",
-            code: "EDU 201",
-            university: "TASUED",
-            title: "Curriculum And Teaching Methods",
-            file: "TASUED_EDU201_questions.json",
-          },
-          {
-            id: "gns211",
-            code: "GNS 211",
-            university: "TASUED",
-            title: "History & Philosophy of Science",
-            file: "TASUED_GNS211_questions.json",
-          },
-          {
-            id: "ent211",
-            code: "ENT 211",
-            university: "TASUED",
-            title: "Entrepreneurship and Innovation",
-            file: "TASUED_ENT211_questions.json",
-          },
-        ];
+        var COURSES = [];
 
         function normaliseCourse(raw) {
           if (!Array.isArray(raw)) return [];
@@ -1903,6 +1881,7 @@
           btnLoad: document.getElementById("btn-load"),
           btnClear: document.getElementById("btn-clear"),
           btnExample: document.getElementById("btn-example"),
+          coursesSection: document.getElementById("courses-section"),
           courseList: document.getElementById("course-list"),
           views: {
             paste: document.getElementById("view-paste"),
@@ -2119,6 +2098,9 @@
            Course cards
         ===================================================================== */
         function renderCourseCards() {
+          if (els.coursesSection) {
+            els.coursesSection.style.display = COURSES.length ? "" : "none";
+          }
           els.courseList.innerHTML = "";
           COURSES.forEach(function (c) {
             c.quiz = null;
